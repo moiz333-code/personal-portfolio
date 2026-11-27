@@ -105,7 +105,7 @@ export function BookScheduler() {
     <div>
       <div className="max-w-2xl">
         <p className="text-sm text-neutral-500">30-minute Google Meet</p>
-        <h1 className="mt-2 text-4xl font-medium tracking-tight text-neutral-950 md:text-6xl">Book a call</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight text-neutral-950 sm:text-4xl md:text-6xl">Book a call</h1>
         <p className="mt-4 max-w-xl text-base leading-7 text-neutral-700">
           Pick a time that works for you. A Google Meet link is created, and both of you get it by email.
         </p>
@@ -115,13 +115,17 @@ export function BookScheduler() {
         <p className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{notice}</p>
       ) : null}
 
-      <div className="mt-8 overflow-hidden rounded-[28px] border border-[#dedede] bg-white">
-        <div className="grid lg:grid-cols-[300px_1fr]">
-          <aside className="border-b border-[#dedede] p-6 lg:border-b-0 lg:border-r">
-            <img src="/images/dp.jpg" alt="Moiz Hassan" className="h-16 w-16 rounded-full object-cover object-top" />
-            <p className="mt-5 text-sm text-neutral-500">{schedule?.hostName ?? "Moiz Hassan"}</p>
-            <h2 className="mt-1 text-2xl font-medium tracking-tight">{schedule?.meetingTitle ?? "Intro call"}</h2>
-            <ul className="mt-6 space-y-3 text-sm text-neutral-700">
+      <div className="mt-8 max-w-full overflow-hidden rounded-[28px] border border-[#dedede] bg-white">
+        <div className="grid lg:max-h-[min(720px,calc(100dvh-10rem))] lg:grid-cols-[minmax(220px,280px)_minmax(0,1fr)]">
+          <aside className="border-b border-[#dedede] p-4 sm:p-6 lg:overflow-y-auto lg:border-b-0 lg:border-r">
+            <div className="flex items-center gap-4 lg:block">
+              <img src="/images/dp.jpg" alt="Moiz Hassan" className="h-14 w-14 shrink-0 rounded-full object-cover object-top sm:h-16 sm:w-16" />
+              <div>
+                <p className="text-sm text-neutral-500 lg:mt-5">{schedule?.hostName ?? "Moiz Hassan"}</p>
+                <h2 className="text-xl font-medium tracking-tight sm:text-2xl">{schedule?.meetingTitle ?? "Intro call"}</h2>
+              </div>
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-700 lg:mt-6 lg:block lg:space-y-3">
               <li>30 minutes</li>
               <li>Google Meet</li>
               <li>{schedule?.timezoneLabel ?? "Pakistan Time (PKT)"}</li>
@@ -129,7 +133,7 @@ export function BookScheduler() {
             </ul>
           </aside>
 
-          <div className="p-6 md:p-8">
+          <div className="flex min-h-0 min-w-0 flex-col p-4 sm:p-6 md:p-8 lg:overflow-y-auto">
             {confirmation ? (
               <div>
                 <p className="text-sm text-neutral-500">Confirmed</p>
@@ -184,7 +188,7 @@ export function BookScheduler() {
                 ) : (
                   <>
                     <p className="text-sm font-medium">Select a day</p>
-                    <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
+                    <div className="mt-3 flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:thin]">
                       {schedule.days.map((day) => {
                         const active = day.date === selectedDay?.date;
                         return (
@@ -196,7 +200,7 @@ export function BookScheduler() {
                               setSelectedSlot(null);
                               setFormError("");
                             }}
-                            className={`flex h-20 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border text-sm ${
+                            className={`flex h-16 w-[4.25rem] shrink-0 snap-start touch-manipulation flex-col items-center justify-center rounded-2xl border text-sm sm:h-20 sm:w-16 ${
                               active ? "border-black bg-black text-white" : "border-[#dedede] bg-[#f7f7f7] text-neutral-950"
                             }`}
                             aria-pressed={active}
@@ -209,7 +213,8 @@ export function BookScheduler() {
                     </div>
 
                     <p className="mt-6 text-sm font-medium">{selectedDay?.label}</p>
-                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    <div className="mt-3 max-h-64 overflow-y-auto overscroll-y-contain pr-1 sm:max-h-72 lg:max-h-[min(18rem,42dvh)] [scrollbar-width:thin]">
+                      <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:grid-cols-3">
                       {selectedDay?.slots.map((slot) => {
                         const active = selectedSlot?.start === slot.start;
                         return (
@@ -220,7 +225,7 @@ export function BookScheduler() {
                               setSelectedSlot(slot);
                               setFormError("");
                             }}
-                            className={`rounded-full border px-3 py-2 text-sm ${
+                            className={`min-h-11 touch-manipulation rounded-full border px-3 py-2.5 text-sm ${
                               active ? "border-black bg-black text-white" : "border-[#dedede] hover:border-black"
                             }`}
                             aria-pressed={active}
@@ -229,10 +234,11 @@ export function BookScheduler() {
                           </button>
                         );
                       })}
+                      </div>
                     </div>
 
                     {selectedSlot ? (
-                      <form onSubmit={onSubmit} className="mt-8 max-w-md space-y-4">
+                      <form onSubmit={onSubmit} className="mt-8 w-full max-w-md space-y-4">
                         <p className="text-sm text-neutral-600">
                           {selectedDay?.label} at {selectedSlot.label}
                         </p>
@@ -242,7 +248,7 @@ export function BookScheduler() {
                             required
                             value={name}
                             onChange={(event) => setName(event.target.value)}
-                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 outline-none focus:border-black"
+                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 text-base outline-none focus:border-black"
                             autoComplete="name"
                           />
                         </label>
@@ -253,7 +259,7 @@ export function BookScheduler() {
                             type="email"
                             value={email}
                             onChange={(event) => setEmail(event.target.value)}
-                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 outline-none focus:border-black"
+                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 text-base outline-none focus:border-black"
                             autoComplete="email"
                           />
                         </label>
@@ -263,14 +269,14 @@ export function BookScheduler() {
                             value={note}
                             onChange={(event) => setNote(event.target.value)}
                             rows={3}
-                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 outline-none focus:border-black"
+                            className="mt-1 w-full rounded-xl border border-[#dedede] bg-white px-3 py-2.5 text-base outline-none focus:border-black"
                           />
                         </label>
                         {formError ? <p className="text-sm text-red-700">{formError}</p> : null}
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="rounded-full bg-black px-5 py-2.5 text-sm text-white disabled:opacity-60"
+                          className="min-h-11 w-full touch-manipulation rounded-full bg-black px-5 py-2.5 text-sm text-white disabled:opacity-60 sm:w-auto"
                         >
                           {submitting ? "Booking…" : "Confirm booking"}
                         </button>

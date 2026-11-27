@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function BookPage() {
   return (
     <div className="border-t border-[#dedede] pb-28">
-      <div className="mx-auto max-w-[1080px] px-6 py-10 md:px-8">
+      <div className="mx-auto max-w-[1080px] px-4 py-8 sm:px-6 sm:py-10 md:px-8">
         <BookScheduler />
       </div>
     </div>

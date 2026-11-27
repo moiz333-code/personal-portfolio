@@ -2,6 +2,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { OAuth2Client } from "google-auth-library";
 import { bookingConfig, googleScopes, hostEmail } from "./config";
+import { hostingerMailConfigured, sendHostingerMail } from "./mail";
 
 const tokenPath = path.join(process.cwd(), ".data", "google-oauth.json");
 
@@ -161,7 +162,15 @@ function encodeSubject(subject: string) {
   return `=?UTF-8?B?${Buffer.from(clean).toString("base64")}?=`;
 }
 
-async function sendMail(token: string, to: string, subject: string, html: string) {
+async function deliverMail(token: string, to: string, subject: string, html: string) {
+  if (hostingerMailConfigured()) {
+    await sendHostingerMail(to, subject, html);
+    return;
+  }
+  await sendGmail(token, to, subject, html);
+}
+
+async function sendGmail(token: string, to: string, subject: string, html: string) {
   const raw = Buffer.from(
     [
       `To: ${to}`,
@@ -286,14 +295,14 @@ export async function createGoogleMeeting(input: {
 
   for (const recipient of recipients) {
     try {
-      await sendMail(token, recipient, `New booking: ${input.name} on ${when}`, hostHtml);
+      await deliverMail(token, recipient, `New booking: ${input.name} on ${when}`, hostHtml);
     } catch (error) {
       mailErrors.push(error instanceof Error ? error.message : "Could not email the host.");
     }
   }
 
   try {
-    await sendMail(token, input.email, `Your call with ${bookingConfig.hostName} is booked`, guestHtml);
+    await deliverMail(token, input.email, `Your call with ${bookingConfig.hostName} is booked`, guestHtml);
   } catch (error) {
     mailErrors.push(error instanceof Error ? error.message : "Could not email the guest.");
   }
