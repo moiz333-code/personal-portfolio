@@ -5,8 +5,8 @@ export const siteMetadata = {
   description:
     "I'm Moiz Hassan, a WordPress developer and Shopify expert. Welcome to my corner of the internet!",
   language: "en-us",
-  siteUrl: "https://braydoncoyer.dev",
-  siteRepo: "https://github.com/braydoncoyer/braydoncoyer.dev",
+  siteUrl: "https://mmoizhassan.com",
+  siteRepo: "https://github.com/moiz333-code/personal-portfolio",
   avatarImage:
     "https://res.cloudinary.com/braydoncoyer/image/upload/v1636553710/avatar.jpg",
   socialBanner:
@@ -24,6 +24,6 @@ export const siteMetadata = {
   carbonPlacement: "braydoncoyerdev",
   locale: "en-US",
   analytics: {
-    plausibleDataDomain: "braydoncoyer.dev",
+    plausibleDataDomain: "mmoizhassan.com",
   },
 };
