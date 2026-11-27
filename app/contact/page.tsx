@@ -78,13 +78,24 @@ export default function SpeakingPage() {
     <div className="relative mx-auto max-w-[1240px] px-6 pb-16">
       <title>Contact | M Moiz Hassan</title>
       <div className="relative space-y-16">
-        <GridWrapper>
-          <h1 className="mx-auto mt-16 max-w-4xl text-balance text-center text-5xl font-black uppercase leading-[1.02] tracking-tight text-text-primary md:text-6xl">
-            Contact Me
+        <section className="mx-auto mt-14 max-w-[680px] px-2 sm:px-4">
+          <p className="font-serif text-lg italic text-neutral-600">Let&apos;s connect</p>
+          <h1 className="mt-3 font-serif text-5xl font-medium tracking-tight text-neutral-950 sm:text-6xl md:text-7xl">
+            Get in touch.
           </h1>
-        </GridWrapper>
+          <p className="mt-6 max-w-xl text-base leading-7 text-neutral-700 sm:text-lg">
+            Remote, on site or hybrid. A job or a one-off build, in any time zone, kept low cost and built to scale. If you&apos;re short on time to launch, say what you need and when you need it.
+          </p>
+          <BookButton className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="15" rx="2" />
+              <path d="M8 3v4M16 3v4M4 10h16" />
+            </svg>
+            Let&apos;s talk, 30 minutes
+          </BookButton>
+        </section>
 
-        <div className="mx-auto mt-10 grid w-full max-w-[1080px] gap-4 px-8 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid w-full max-w-[1080px] gap-4 px-2 sm:grid-cols-3 sm:px-8">
           <img src="/images/dp.jpg" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover object-top" />
           <img src="/images/isb.webp" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover" />
           <img src="/images/dp2.jpg" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover object-top" />
@@ -92,13 +103,7 @@ export default function SpeakingPage() {
 
         {/* Contact Section */}
         <GridWrapper>
-          <div className="mx-auto max-w-3xl text-center space-y-8 pb-7">
-            <p className="text-lg text-gray-400 leading-relaxed">
-              Feel free to connect with me on social media. I&apos;m always open to discussing new opportunities, collaborations, or just having a chat about web development and technology.
-            </p>
-            <BookButton className="inline-flex rounded-full bg-black px-5 py-2.5 text-sm text-white">
-              Book a 30-minute Google Meet
-            </BookButton>
+          <div className="mx-auto max-w-3xl space-y-8 pb-7 text-center">
             <SocialMediaCards />
           </div>
         </GridWrapper>
