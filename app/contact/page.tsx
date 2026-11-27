@@ -84,7 +84,7 @@ export default function SpeakingPage() {
             Get in touch.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-neutral-700 sm:text-lg">
-            Remote, on site or hybrid. A job or a one-off build, in any time zone, kept low cost and built to scale. If you&apos;re short on time to launch, say what you need and when you need it.
+            Hire a website designer for remote, on-site, or hybrid work in any time zone. I take full-time roles and one-off website, WordPress, and Shopify builds that stay affordable and ready to scale. Need a fast launch? Tell me what you need and when it has to go live.
           </p>
           <BookButton className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
