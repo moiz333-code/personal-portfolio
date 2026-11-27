@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useBooking } from "./booking/BookingProvider";
 
 const links = [
   { name: "Home", href: "/" },
@@ -20,6 +21,7 @@ const sectionOrder = ["work", "services", "about"] as const;
 export default function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const { openBooking } = useBooking();
   const navRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const selectedRef = useRef("Home");
@@ -205,8 +207,9 @@ export default function Navbar() {
         </div>
 
         <div className="relative z-10 flex shrink-0 items-center gap-1.5">
-          <Link
-            href="/book"
+          <button
+            type="button"
+            onClick={openBooking}
             className="flex h-11 items-center gap-2 rounded-full bg-[#0a0a0a] pl-4 pr-5 text-[15px] font-semibold text-[#edeee1] shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#242424]"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -214,7 +217,7 @@ export default function Navbar() {
               <rect x="2" y="6" width="14" height="12" rx="2" />
             </svg>
             Let’s talk
-          </Link>
+          </button>
           <button
             className="flex h-11 w-11 items-center justify-center rounded-full text-[#1f1f1f] lg:hidden"
             aria-label="Toggle menu"
@@ -244,9 +247,16 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link href="/book" className="mt-6 flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-5 py-3 text-base font-semibold text-[#edeee1]">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openBooking();
+              }}
+              className="mt-6 flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-5 py-3 text-base font-semibold text-[#edeee1]"
+            >
               Let’s talk
-            </Link>
+            </button>
           </div>
         </DialogPanel>
       </Dialog>

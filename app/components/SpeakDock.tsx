@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteMetadata } from "app/data/siteMetadata";
+import { useBooking } from "./booking/BookingProvider";
 
 export function SpeakDock() {
   const pathname = usePathname();
+  const { openBooking } = useBooking();
   if (pathname.startsWith("/book")) return null;
 
   return (
@@ -20,12 +21,12 @@ export function SpeakDock() {
           <path d="m4 7 8 6 8-6" />
         </svg>
       </a>
-      <Link href="/book" aria-label="Book a call" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10">
+      <button type="button" onClick={openBooking} aria-label="Book a call" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10">
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8">
           <rect x="4" y="5" width="16" height="15" rx="2" />
           <path d="M8 3v4M16 3v4M4 10h16" />
         </svg>
-      </Link>
+      </button>
     </div>
   );
 }

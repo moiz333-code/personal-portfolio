@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookButton } from "./components/booking/BookButton";
 import { fetchAndSortBlogPosts } from "./lib/utils";
 import { resumeData } from "./components/Resume";
 import ProjectShowcase, { HeroMonitorStage } from "./components/ProjectShowcase";
@@ -53,15 +54,6 @@ const faqs = [
   },
 ];
 
-function BlackButton({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="inline-flex items-center gap-3 rounded-full bg-black py-2 pl-2 pr-5 text-sm text-white">
-      <img src="/images/dp.jpg" alt="" className="h-8 w-8 rounded-full object-cover object-top" />
-      {children}
-    </Link>
-  );
-}
-
 export default async function Home() {
   const posts = (await fetchAndSortBlogPosts()).slice(0, 3);
   const roles = resumeData.experiences.map((item) => ({
@@ -86,7 +78,10 @@ export default async function Home() {
             Strategic design that drives growth, not just looks good. I create everything your brand needs to attract customers and turn them into sales.
           </p>
           <div className="mt-8">
-            <BlackButton href="/book">Book a call with me</BlackButton>
+            <BookButton className="inline-flex items-center gap-3 rounded-full bg-black py-2 pl-2 pr-5 text-sm text-white">
+              <img src="/images/dp.jpg" alt="" className="h-8 w-8 rounded-full object-cover object-top" />
+              Book a call with me
+            </BookButton>
           </div>
         </div>
         <HeroMonitorStage />
@@ -271,9 +266,9 @@ export default async function Home() {
             <h3 className="text-2xl font-medium">Still not sure? Book a free discovery call.</h3>
             <p className="mt-2 max-w-xl text-sm text-white/70">Learn more about how I work and how I can help you and your business take the next step.</p>
           </div>
-          <Link href="/contact" className="mt-4 inline-flex rounded-full bg-white px-5 py-2.5 text-sm text-black md:mt-0">
+          <BookButton className="mt-4 inline-flex rounded-full bg-white px-5 py-2.5 text-sm text-black md:mt-0">
             Schedule Now
-          </Link>
+          </BookButton>
         </div>
         </div>
       </section>

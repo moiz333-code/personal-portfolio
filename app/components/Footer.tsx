@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteMetadata } from "app/data/siteMetadata";
 import { SpeakDock } from "./SpeakDock";
+import { BookButton } from "./booking/BookButton";
 
 const socials = [
   { label: "LinkedIn", href: siteMetadata.linkedin },
@@ -27,9 +28,9 @@ export function Footer(): JSX.Element {
             <a href={siteMetadata.email} className="mt-2 block text-sm hover:underline">
               contact@mmoizhassan.com
             </a>
-            <Link href="/book" className="mt-4 inline-flex rounded-full bg-black px-4 py-2 text-sm text-white">
+            <BookButton className="mt-4 inline-flex rounded-full bg-black px-4 py-2 text-sm text-white">
               Book Now
-            </Link>
+            </BookButton>
           </div>
           <div>
             <p className="text-sm text-neutral-500">Social</p>

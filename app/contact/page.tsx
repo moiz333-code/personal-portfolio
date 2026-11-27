@@ -1,4 +1,5 @@
 import { GridWrapper } from "@/app/components/GridWrapper";
+import { BookButton } from "@/app/components/booking/BookButton";
 import { siteMetadata } from "app/data/siteMetadata";
 
 interface Talk {
@@ -95,9 +96,9 @@ export default function SpeakingPage() {
             <p className="text-lg text-gray-400 leading-relaxed">
               Feel free to connect with me on social media. I&apos;m always open to discussing new opportunities, collaborations, or just having a chat about web development and technology.
             </p>
-            <a href="/book" className="inline-flex rounded-full bg-black px-5 py-2.5 text-sm text-white">
+            <BookButton className="inline-flex rounded-full bg-black px-5 py-2.5 text-sm text-white">
               Book a 30-minute Google Meet
-            </a>
+            </BookButton>
             <SocialMediaCards />
           </div>
         </GridWrapper>
