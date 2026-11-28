@@ -43,7 +43,7 @@ const projects = [
 
 export function HeroMonitorStage() {
   return (
-    <div id="hero-stage" className="relative mx-auto hidden h-[520px] w-full max-w-xl lg:mt-[90px] lg:block">
+    <div id="hero-stage" className="relative mx-auto hidden h-[520px] w-full max-w-xl lg:mt-[120px] lg:block">
       {projects.map((project) => (
         <div key={project.name} data-hero-slot={project.name} className={`pointer-events-none absolute aspect-[4/3] ${project.slot}`} />
       ))}
