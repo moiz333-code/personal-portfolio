@@ -65,7 +65,7 @@ export default async function Home() {
   return (
     <div>
       <section className="border-t border-[#dedede]">
-        <div className="mx-auto grid max-w-[1080px] items-center gap-10 px-8 pb-16 pt-8 lg:grid-cols-[1fr_1.05fr]">
+        <div className="mx-auto grid max-w-[1080px] items-start gap-10 px-8 pb-16 pt-8 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-sm">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
