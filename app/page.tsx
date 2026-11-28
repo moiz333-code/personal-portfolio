@@ -1,21 +1,21 @@
 import Link from "next/link";
 import { BookButton } from "./components/booking/BookButton";
 import { fetchAndSortBlogPosts } from "./lib/utils";
-import { resumeData } from "./components/Resume";
 import ProjectShowcase, { HeroMonitorStage } from "./components/ProjectShowcase";
 import TechStack, { ServiceCycle } from "./components/TechStack";
 import { ReviewSlider } from "./components/ReviewSlider";
+import { SectionWash } from "./components/SectionWash";
 
 const logos = ["Luminar", "45 Degrees", "Codecraft", "Frequency", "Oasis", "Northwind"];
 
 const reviews = [
   {
-    quote: "The new UI design cut our customer support tickets in half. It's been a game-changer for us.",
+    quote: "The new site cut our customer support tickets in half. It's been a game-changer for us.",
     name: "Martina Martinez",
     role: "Customer Manager at SupportEase",
   },
   {
-    quote: "Working with Moiz felt like having a seasoned design partner who truly understood our vision and brought it to life in ways we hadn't even imagined.",
+    quote: "Working with Moiz felt like having a service partner who understood the brief and shipped the work further than we expected.",
     name: "Thomas Weber",
     role: "Co-founder of KYMA",
   },
@@ -25,7 +25,7 @@ const reviews = [
     role: "CTO of Nexus",
   },
   {
-    quote: "The redesign transformed our brand image. We've seen a 30% increase in engagement since launch.",
+    quote: "The new build changed how the brand shows up. We've seen a 30% increase in engagement since launch.",
     name: "Emma Kraft",
     role: "CMO of TechVista",
   },
@@ -34,15 +34,15 @@ const reviews = [
 const faqs = [
   {
     q: "How long does a typical project take to complete?",
-    a: "Project timelines vary based on complexity. A simple project might take 2-3 weeks, while more comprehensive designs can take 1-2 months. I will provide a specific estimate after our initial consultation.",
+    a: "Timelines depend on the service. A focused build can take 2-3 weeks, while a larger product can take 1-2 months. You get a clear estimate after the first call.",
   },
   {
-    q: "Can you work with my existing brand and designs?",
-    a: "Absolutely. I'm experienced in working with established brands and will keep new work aligned with your existing identity.",
+    q: "Can you work with my existing brand and product?",
+    a: "Yes. New work stays aligned with the brand, store, or product you already have.",
   },
   {
-    q: "What makes your design process unique?",
-    a: "I involve you at every stage, so the final product reflects your vision and still benefits from a clear design process.",
+    q: "What makes the way you deliver a service different?",
+    a: "You stay in the work at every stage, so the result matches the brief and still ships as a finished service.",
   },
   {
     q: "Do you offer ongoing support after the project is completed?",
@@ -50,32 +50,28 @@ const faqs = [
   },
   {
     q: "How do you handle confidentiality and intellectual property rights?",
-    a: "Client information stays confidential. When the project is complete, you own the intellectual property rights to the final designs.",
+    a: "Client information stays confidential. When the project is complete, you own the finished work.",
   },
 ];
 
 export default async function Home() {
   const posts = (await fetchAndSortBlogPosts()).slice(0, 3);
-  const roles = resumeData.experiences.map((item) => ({
-    title: item.positions[0]?.title ?? "",
-    company: item.company,
-    period: item.period,
-  }));
 
   return (
     <div>
-      <section className="border-t border-[#dedede]">
-        <div className="mx-auto grid max-w-[1080px] items-start gap-10 px-8 pb-16 pt-8 lg:grid-cols-[1fr_1.05fr]">
+      <section className="relative border-t border-[#dedede]">
+        <SectionWash tone="hero" />
+        <div className="relative mx-auto grid max-w-[1080px] items-start gap-10 px-8 pb-8 pt-8 lg:grid-cols-[1fr_1.05fr]">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-sm">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="signal-dot" aria-hidden="true" />
             Available for work
           </p>
           <h1 className="mt-6 max-w-xl text-5xl font-medium leading-[0.98] tracking-tight text-neutral-950 md:text-7xl">
-            Design that delivers results.
+            Services that deliver results.
           </h1>
           <p className="mt-6 max-w-md text-base leading-7 text-neutral-700">
-            Strategic design that drives growth, not just looks good. I create everything your brand needs to attract customers and turn them into sales.
+            Websites, stores, and product builds that bring in customers and turn them into sales. One service, scoped to the job, ready to launch.
           </p>
           <div className="mt-8">
             <BookButton className="inline-flex items-center gap-3 rounded-full bg-black py-2 pl-2 pr-5 text-sm text-white">
@@ -122,8 +118,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="work" className="border-b border-[#dedede]">
-        <div className="mx-auto max-w-[1080px] px-8 py-20">
+      <section id="work" className="relative border-b border-[#dedede]">
+        <SectionWash tone="pink" />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-20">
         <h2 className="text-4xl font-medium tracking-tight">Latest Projects</h2>
         <ProjectShowcase />
         <div className="mt-12 text-center">
@@ -136,15 +133,16 @@ export default async function Home() {
 
       <ReviewSlider />
 
-      <section id="services" className="border-b border-[#dedede]">
-        <div className="mx-auto grid max-w-[1080px] items-center gap-16 px-8 py-20 lg:grid-cols-2">
+      <section id="services" className="relative border-b border-[#dedede]">
+        <SectionWash tone="pink" />
+        <div className="relative mx-auto grid max-w-[1080px] items-center gap-16 px-8 py-20 lg:grid-cols-2">
         <div>
           <h2 className="max-w-lg text-5xl font-medium leading-[1.02] tracking-tight md:text-6xl">
             <span className="text-neutral-400">Services that</span>
             <span className="block">supercharge your</span>
             <span className="block">business.</span>
           </h2>
-          <p className="mt-16 text-sm text-neutral-800">My tech stack</p>
+          <p className="mt-16 text-sm text-neutral-800">Our Tech Stack</p>
           <TechStack />
         </div>
         <div className="lg:justify-self-end">
@@ -153,43 +151,57 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="about" className="border-b border-[#dedede]">
-        <div className="mx-auto grid max-w-[1080px] items-start gap-10 px-8 py-16 lg:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <h2 className="text-4xl font-medium tracking-tight">Designing experiences that solve real problems.</h2>
-          <img src="/images/dp.jpg" alt="Moiz Hassan" className="mt-8 h-[460px] w-full rounded-3xl object-cover object-top" />
-          <p className="mt-4 text-lg font-medium">Moiz Hassan</p>
-          <p className="text-sm text-neutral-500">Full-stack Designer</p>
-        </div>
-        <div>
-          <p className="text-sm text-neutral-500">My work history</p>
-          <div className="mt-4 divide-y divide-black/10 border-y border-black/10">
-            {roles.map((role) => (
-              <div key={role.company + role.title} className="grid gap-1 py-4 sm:grid-cols-3">
-                <p className="font-medium">{role.company}</p>
-                <p className="text-neutral-600">{role.title}</p>
-                <p className="text-neutral-400 sm:text-right">{role.period}</p>
+      <section id="about" className="relative border-b border-[#dedede]">
+        <SectionWash />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
+          <p className="font-serif text-lg italic text-neutral-500">How I got here</p>
+          <h2 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">My background.</h2>
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div className="relative mx-auto w-full max-w-md lg:mx-0">
+              <svg className="absolute -right-1 top-6 h-5 w-5 text-neutral-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
+              </svg>
+              <img
+                src="/images/about-stage.jpg"
+                alt="Moiz Hassan speaking on stage"
+                className="aspect-[4/5] w-full -rotate-2 rounded-[28px] object-cover object-[center_18%] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+              />
+              <svg className="absolute -left-2 bottom-14 h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
+              </svg>
+            </div>
+            <div>
+              <h3 className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">Hey, I&apos;m Moiz.</h3>
+              <div className="mt-6 space-y-5 text-[15px] leading-7 text-neutral-800 md:text-base md:leading-8">
+                <p>I was making logos, posts, and brand work in <strong>2019</strong>, before the websites. The paid jobs started on design contests and cold outreach, one brief at a time.</p>
+                <p>Then <strong>WordPress and Shopify</strong>, a site or a store a client could launch, and after that the UI work and the campaigns. A rough page would come in, and I would ship the version people could actually use.</p>
+                <p>Since 2024 I have been <strong>COO at Xaibridge</strong>, delivering websites, stores, and product builds. The question on each job is what has to ship, and when. I work <strong>remote, on site or hybrid</strong>, in any time zone.</p>
               </div>
-            ))}
+              <div className="mt-8 flex items-end justify-between gap-6 border-t border-neutral-300 pt-5">
+                <p className="flex items-center gap-2 text-sm text-neutral-800">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+                  COO @ Xaibridge
+                </p>
+                <p className="flex items-end gap-2 leading-none">
+                  <span className="font-serif text-5xl tracking-tight text-neutral-950">2019</span>
+                  <span className="pb-1 text-[11px] leading-tight text-neutral-500">since<br />day one</span>
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="mt-8 space-y-4 text-sm leading-7 text-neutral-700">
-            <p>I love turning ideas into something real through design. What started as a hobby turned into a career when I discovered how design can make things both look great and work better.</p>
-            <p>I focus on creating user interfaces that serve a real purpose — making sure they&apos;re not just pretty, but actually solve problems. Whether I&apos;m working on a mobile app or a website, my goal is to make something people enjoy using.</p>
-            <p>I&apos;m a bit of a perfectionist when it comes to the small stuff, but I think that&apos;s what makes good design great. This attention to detail helps me build strong relationships with clients.</p>
-          </div>
-        </div>
         </div>
       </section>
 
-      <section id="pricing" className="border-b border-[#dedede]">
-        <div className="mx-auto max-w-[1080px] px-8 py-16">
-        <h2 className="text-4xl font-medium tracking-tight">Simple pricing. Standout designs.</h2>
+      <section id="pricing" className="relative border-b border-[#dedede]">
+        <SectionWash tone="pink" />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16">
+        <h2 className="text-4xl font-medium tracking-tight">Simple pricing. Clear services.</h2>
         <p className="mt-4 max-w-xl text-neutral-600">Clear costs, no hidden fees. Select from monthly subscriptions or individual project rates.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
             ["Subscribe", "Subscribe via stripe & start requesting through my trello board."],
-            ["Request", "Request whatever service I offer, from branding to web design."],
-            ["Receive", "Receive your design within 48 hours on average."],
+            ["Request", "Request a service, from a website or store to a product build."],
+            ["Receive", "Receive the work within 48 hours on average."],
           ].map(([title, text], index) => (
             <div key={title} className="rounded-3xl border border-black/10 bg-white p-6">
               <p className="text-sm text-neutral-400">0{index + 1}</p>
@@ -201,8 +213,8 @@ export default async function Home() {
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <article className="rounded-[28px] bg-black p-8 text-white">
             <p className="text-sm text-white/50">Slots available</p>
-            <h3 className="mt-3 text-3xl font-medium">Unlimited Design</h3>
-            <p className="mt-3 max-w-md text-sm text-white/70">One flat monthly rate for unlimited design requests. Ideal for ongoing design requirements.</p>
+            <h3 className="mt-3 text-3xl font-medium">Unlimited Service</h3>
+            <p className="mt-3 max-w-md text-sm text-white/70">One flat monthly rate for ongoing requests. Ideal when the business needs a steady stream of work.</p>
             <p className="mt-6 text-4xl font-medium">$8,000 <span className="text-base font-normal text-white/60">/ month</span></p>
             <ul className="mt-6 space-y-2 text-sm text-white/80">
               <li>No contracts or commitments</li>
@@ -217,7 +229,7 @@ export default async function Home() {
           </article>
           <article className="rounded-[28px] border border-black/10 bg-white p-8">
             <h3 className="text-3xl font-medium">Single Project</h3>
-            <p className="mt-3 max-w-md text-sm text-neutral-600">Comprehensive design services for any project scope. Ideal for one-time design needs or individual tasks.</p>
+            <p className="mt-3 max-w-md text-sm text-neutral-600">One scoped service for a single launch. Ideal for a website, a store, or a one-off product.</p>
             <ul className="mt-6 space-y-2 text-sm text-neutral-700">
               <li>Clearly defined scope</li>
               <li>Fixed timeline</li>
@@ -232,8 +244,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="reviews" className="border-b border-[#dedede]">
-        <div className="mx-auto max-w-[1080px] px-8 py-16">
+      <section id="reviews" className="relative border-b border-[#dedede]">
+        <SectionWash />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <h2 className="text-4xl font-medium tracking-tight">Hear from what my clients have to say.</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {reviews.map((review) => (
@@ -247,17 +260,23 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="faq" className="border-b border-[#dedede]">
-        <div className="mx-auto max-w-[1080px] px-8 py-16">
+      <section id="faq" className="relative border-b border-[#dedede]">
+        <SectionWash tone="pink" />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <h2 className="text-4xl font-medium tracking-tight">Your questions answered.</h2>
         <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
           {faqs.map((item, index) => (
             <details key={item.q} className="group py-5" open={index === 0}>
-              <summary className="flex cursor-pointer list-none items-center gap-4 text-lg">
+              <summary className="flex cursor-pointer list-none items-center gap-4 text-lg [&::-webkit-details-marker]:hidden">
                 <span className="text-sm text-neutral-400">0{index + 1}</span>
-                {item.q}
+                <span className="flex-1">{item.q}</span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-neutral-700 transition-transform duration-200 group-open:rotate-180">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
               </summary>
-              <p className="mt-3 max-w-3xl pl-8 text-sm leading-6 text-neutral-600">{item.a}</p>
+              <p className="mt-3 max-w-3xl pl-8 pr-12 text-sm leading-6 text-neutral-600">{item.a}</p>
             </details>
           ))}
         </div>
@@ -273,10 +292,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="border-b border-[#dedede]">
-        <div className="mx-auto max-w-[1080px] px-8 py-16">
+      <section className="relative border-b border-[#dedede]">
+        <SectionWash />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="text-4xl font-medium tracking-tight">From my blog, design insights.</h2>
+          <h2 className="text-4xl font-medium tracking-tight">From my blog, notes on the work.</h2>
           <Link href="/blog" className="text-sm">View All</Link>
         </div>
         <div className="mt-8 grid gap-4 md:grid-cols-3">

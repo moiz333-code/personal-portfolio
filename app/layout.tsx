@@ -45,11 +45,11 @@ export default function RootLayout({
       lang="en"
       className={`bg-[#f4f4f4] ${GeistMono.variable} ${GeistSans.variable}`}
     >
-      <body className={cx("relative flex min-h-screen flex-col bg-[#f4f4f4] font-sans text-neutral-950")}>
+      <body className={cx("relative isolate flex min-h-screen flex-col font-sans text-neutral-950")}>
         <BookingProvider>
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-[1080px] -translate-x-1/2 border-x border-[#dedede]" />
           <Navbar />
-          <main className="flex-1 bg-[#f4f4f4] pt-24 text-neutral-950">{children}</main>
+          <main className="flex-1 pt-24 text-neutral-950">{children}</main>
           <Footer />
         </BookingProvider>
       </body>

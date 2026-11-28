@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SectionWash } from "./SectionWash";
 
 const reviews = [
   {
     quote:
-      "Working with Moiz felt like having a design partner who understood how we sell. The site he built makes Exact Fillings easier to trust, and enquiries now arrive from people who already know what we do.",
+      "Working with Moiz felt like hiring the service in-house. The site he built makes Exact Fillings easier to trust, and enquiries now arrive from people who already know what we do.",
     name: "Sajid Ali",
     role: "CEO of Exact Fillings SMC Private Limited",
   },
@@ -17,7 +18,7 @@ const reviews = [
   },
   {
     quote:
-      "He turned a rough brief into a site that looks as considered as the work behind FTM. Clients mention the design before they ask about anything else.",
+      "He turned a rough brief into a site that looks as considered as the work behind FTM. Clients ask about the service before they ask about anything else.",
     name: "Omar Siddiqui",
     role: "Marketing Director at FTM",
   },
@@ -68,8 +69,9 @@ export function ReviewSlider() {
   const opacity = phase === "shown" ? "opacity-100" : "opacity-0";
 
   return (
-    <section className="border-b border-[#dedede]" aria-live="polite">
-      <div className="mx-auto w-full max-w-[1080px] overflow-hidden">
+    <section className="relative border-b border-[#dedede]" aria-live="polite">
+      <SectionWash />
+      <div className="relative mx-auto w-full max-w-[1080px] overflow-hidden">
         <div
           className={`w-full py-20 ${timing} ${opacity}`}
           style={phase === "off" ? { transform: "translateX(calc((min(100%, 48rem) - 100%) / 2))" } : undefined}

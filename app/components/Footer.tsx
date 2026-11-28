@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteMetadata } from "app/data/siteMetadata";
 import { SpeakDock } from "./SpeakDock";
 import { BookButton } from "./booking/BookButton";
+import { SectionWash } from "./SectionWash";
 
 const socials = [
   { label: "LinkedIn", href: siteMetadata.linkedin },
@@ -14,12 +15,13 @@ const socials = [
 
 export function Footer(): JSX.Element {
   return (
-    <footer className="border-t border-[#dedede] bg-[#f4f4f4] text-neutral-950">
-      <div className="mx-auto grid max-w-[1080px] gap-12 px-8 py-16 md:grid-cols-[1.4fr_0.8fr]">
+    <footer className="relative border-t border-[#dedede] text-neutral-950">
+      <SectionWash tone="pink" />
+      <div className="relative mx-auto grid max-w-[1080px] gap-12 px-8 py-16 md:grid-cols-[1.4fr_0.8fr]">
         <div>
           <p className="text-sm text-neutral-500">Let’s</p>
           <h2 className="mt-2 max-w-xl text-4xl font-medium leading-[1.05] tracking-tight md:text-6xl">
-            design incredible work together.
+            build the next service together.
           </h2>
         </div>
         <div className="grid gap-8 sm:grid-cols-2">

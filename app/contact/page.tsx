@@ -84,7 +84,7 @@ export default function SpeakingPage() {
             Get in touch.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-neutral-700 sm:text-lg">
-            Hire a website designer for remote, on-site, or hybrid work in any time zone. I take full-time roles and one-off website, WordPress, and Shopify builds that stay affordable and ready to scale. Need a fast launch? Tell me what you need and when it has to go live.
+            Hire a service for remote, on-site, or hybrid work in any time zone. I take full-time roles and one-off website, WordPress, and Shopify builds that stay affordable and ready to scale. Need a fast launch? Tell me what you need and when it has to go live.
           </p>
           <BookButton className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -103,7 +103,7 @@ export default function SpeakingPage() {
 
         {/* Contact Section */}
         <GridWrapper>
-          <div className="mx-auto max-w-3xl space-y-8 pb-7 text-center">
+          <div className="mx-auto flex max-w-3xl items-center justify-center py-10">
             <SocialMediaCards />
           </div>
         </GridWrapper>
@@ -163,40 +163,6 @@ function SocialMediaCards() {
       ),
     },
     {
-      name: "Instagram",
-      url: siteMetadata.instagram,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect
-            x="4.75"
-            y="4.75"
-            width="14.5"
-            height="14.5"
-            rx="3.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle
-            cx="12"
-            cy="12"
-            r="3.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="16.5" cy="7.5" r="0.75" fill="currentColor" />
-        </svg>
-      ),
-    },
-    {
       name: "X",
       url: siteMetadata.x,
       icon: (
@@ -218,77 +184,6 @@ function SocialMediaCards() {
             stroke="currentColor"
             strokeWidth="1.5"
             strokeLinecap="round"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: "GitHub",
-      url: siteMetadata.github,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M4.75 12C4.75 10.7811 5.05079 9.63249 5.58219 8.62429L4.80156 6.0539C4.53964 5.19151 5.46262 4.44997 6.24833 4.89154L8.06273 5.91125C9.1965 5.17659 10.5484 4.75 12 4.75C13.4526 4.75 14.8054 5.17719 15.9396 5.91278L17.7624 4.8911C18.549 4.45014 19.4715 5.19384 19.2075 6.05617L18.42 8.62837C18.95 9.63558 19.25 10.7828 19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: "Facebook",
-      url: siteMetadata.facebook,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M4.75 7.75C4.75 6.09315 6.09315 4.75 7.75 4.75H16.25C17.9069 4.75 19.25 6.09315 19.25 7.75V16.25C19.25 17.9069 17.9069 19.25 16.25 19.25H7.75C6.09315 19.25 4.75 17.9069 4.75 16.25V7.75Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M13.5 19.25V13H16L16.5 10.5H13.5V9.25C13.5 8.42157 14.1716 7.75 15 7.75H16.5V5.25H15C12.9289 5.25 11.25 6.92893 11.25 9V10.5H9V13H11.25V19.25H13.5Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: "WhatsApp",
-      url: siteMetadata.whatsapp,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 4.75a7.25 7.25 0 0 0-6.28 10.85L4.75 19.25l3.8-.95A7.25 7.25 0 1 0 12 4.75Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9.15 9.55c.18-.48.78-.62 1.16-.28l.52.46c.3.26.34.72.1 1.04l-.34.46c.4.72 1.05 1.32 1.78 1.66l.42-.36c.3-.26.76-.22 1.04.12l.5.58c.34.4.16.98-.28 1.16-.72.3-1.55.22-2.28-.28a5.35 5.35 0 0 1-2.42-2.95c-.38-.82-.32-1.68.12-2.4Z"
-            fill="currentColor"
           />
         </svg>
       ),
@@ -323,7 +218,7 @@ function SocialMediaCards() {
   ];
 
   return (
-    <div className="mx-auto grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
+    <div className="mx-auto grid w-full max-w-2xl grid-cols-3 items-stretch gap-4">
       {socialLinks.map((social) => (
         <a
           key={social.name}

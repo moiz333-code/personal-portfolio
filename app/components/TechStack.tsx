@@ -69,7 +69,7 @@ function Tile({ label, brand, children }: { label: string; brand?: string; child
 function Logo({ label, title }: { label: keyof typeof paths; title?: string }) {
   return (
     <Tile label={title ?? label} brand={colors[label]}>
-      <svg viewBox="0 0 24 24" className="h-6 w-6 text-black transition-colors duration-150 group-hover:[color:var(--brand)]" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-6 w-6" style={{ color: colors[label] }} aria-hidden="true">
         <path fill="currentColor" d={paths[label]} />
       </svg>
     </Tile>
@@ -85,24 +85,24 @@ function Row() {
       <Logo label="Tailwind" />
       <Tile label="Figma">
         <svg viewBox="0 0 38 57" className="h-6 w-6" aria-hidden="true">
-          <path className="fill-current transition-colors duration-150 group-hover:fill-[#1ABCFE]" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
-          <path className="fill-current transition-colors duration-150 group-hover:fill-[#0ACF83]" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
-          <path className="fill-current transition-colors duration-150 group-hover:fill-[#FF7262]" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" />
-          <path className="fill-current transition-colors duration-150 group-hover:fill-[#F24E1E]" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" />
-          <path className="fill-current transition-colors duration-150 group-hover:fill-[#A259FF]" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" />
+          <path className="fill-[#1ABCFE]" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
+          <path className="fill-[#0ACF83]" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
+          <path className="fill-[#FF7262]" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" />
+          <path className="fill-[#F24E1E]" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" />
+          <path className="fill-[#A259FF]" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" />
         </svg>
       </Tile>
       <Tile label="Stitch">
         <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true" fill="none" strokeWidth="1.8" strokeLinecap="round">
-          <path className="stroke-current transition-colors duration-150 group-hover:stroke-[#4285F4]" d="M8 5c2.2 0 3 1.4 3 2.6S9.4 10 8 10s-4 .8-4 2.6S6.2 16 8.5 16 12 14.8 12 13" />
-          <path className="stroke-current transition-colors duration-150 group-hover:stroke-[#EA4335]" d="M16 19c-2.2 0-3-1.4-3-2.6s1.6-2.4 3-2.4 4-.8 4-2.6S17.8 8 15.5 8 12 9.2 12 11" />
+          <path className="stroke-[#4285F4]" d="M8 5c2.2 0 3 1.4 3 2.6S9.4 10 8 10s-4 .8-4 2.6S6.2 16 8.5 16 12 14.8 12 13" />
+          <path className="stroke-[#EA4335]" d="M16 19c-2.2 0-3-1.4-3-2.6s1.6-2.4 3-2.4 4-.8 4-2.6S17.8 8 15.5 8 12 9.2 12 11" />
         </svg>
       </Tile>
       <Logo label="Claude" />
       <Logo label="Express" />
       <Logo label="FastAPI" />
       <Tile label="REST" brand="#2563EB">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 text-black transition-colors duration-150 group-hover:[color:var(--brand)]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 text-[var(--brand)]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d="M9 6C6.5 7.2 5 9 5 12s1.5 4.8 4 6M15 6c2.5 1.2 4 3 4 6s-1.5 4.8-4 6" />
         </svg>
       </Tile>
@@ -111,7 +111,7 @@ function Row() {
       <Logo label="MongoDB" />
       <Logo label="Redis" />
       <Tile label="BullMQ" brand="#E11D48">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 text-black transition-colors duration-150 group-hover:[color:var(--brand)]" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 text-[var(--brand)]" aria-hidden="true">
           <path fill="currentColor" d="M3.2 8.2C4.6 7 6.2 8 7.6 9.6 8.8 7.4 10 6.2 12 6.2s3.2 1.2 4.4 3.4C17.8 8 19.4 7 20.8 8.2 20.4 11.4 19 13.6 17 15v2.2c0 2.8-2.2 5-5 5s-5-2.2-5-5V15C5 13.6 3.6 11.4 3.2 8.2Z" />
           <circle cx="10" cy="14.2" r=".7" fill="white" />
           <circle cx="14" cy="14.2" r=".7" fill="white" />
@@ -131,7 +131,7 @@ function Row() {
       <Logo label="Heroku" />
       <Logo label="GitHub Actions" />
       <Tile label="GPU inference" brand="#76B900">
-        <svg viewBox="0 0 24 24" className="h-6 w-6 text-black transition-colors duration-150 group-hover:[color:var(--brand)]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 text-[var(--brand)]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="6" width="13" height="12" rx="1.6" />
           <path d="M16 9h4v6h-4M6.5 9.5v5M9.5 9.5v5M12.5 9.5v5" />
         </svg>
@@ -150,7 +150,7 @@ function ToolsRow() {
       <Tile label="WooCommerce">
         <span className="relative flex h-10 w-10 items-center justify-center">
           <svg viewBox="0 0 24 24" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <path className="fill-current transition-colors duration-150 group-hover:fill-[#96588A]" d="M3.4 2.4h17.2A2.2 2.2 0 0 1 22.8 4.6v8.2a2.2 2.2 0 0 1-2.2 2.2H10.2L5.6 20.2v-5.2H3.4A2.2 2.2 0 0 1 1.2 12.8V4.6A2.2 2.2 0 0 1 3.4 2.4Z" />
+            <path className="fill-[#96588A]" d="M3.4 2.4h17.2A2.2 2.2 0 0 1 22.8 4.6v8.2a2.2 2.2 0 0 1-2.2 2.2H10.2L5.6 20.2v-5.2H3.4A2.2 2.2 0 0 1 1.2 12.8V4.6A2.2 2.2 0 0 1 3.4 2.4Z" />
           </svg>
           <span className="relative -mt-1.5 text-[11px] font-extrabold leading-none tracking-tight text-white">WOO</span>
         </span>
@@ -348,13 +348,16 @@ export function ServiceCycle() {
           >
             <span
               aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-full"
               style={{ backgroundColor: brandTint(brand, 0.18) }}
             />
-            <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black text-white transition-colors duration-300 group-hover:[background-color:var(--brand)]">
+            <span
+              className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
+              style={{ backgroundColor: brand }}
+            >
               <StackGlyph id={item.id} />
             </span>
-            <p className="relative z-10 whitespace-nowrap text-lg transition-colors duration-300 group-hover:[color:var(--brand)]">{item.label}</p>
+            <p className="relative z-10 whitespace-nowrap text-lg" style={{ color: brand }}>{item.label}</p>
           </div>
         );
       })}
