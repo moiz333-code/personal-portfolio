@@ -43,7 +43,7 @@ const projects = [
 
 export function HeroMonitorStage() {
   return (
-    <div id="hero-stage" className="relative mx-auto hidden h-[350px] w-full max-w-xl lg:mt-[84px] lg:block">
+    <div id="hero-stage" className="relative mx-auto hidden h-[350px] w-full max-w-xl lg:block">
       {projects.map((project) => (
         <div key={project.name} data-hero-slot={project.name} className={`pointer-events-none absolute aspect-[4/3] ${project.slot}`} />
       ))}
@@ -65,10 +65,12 @@ export default function ProjectShowcase() {
       const canFly = !reduce && stageBox && stageBox.width > 0 && grid;
 
       let progress = 1;
-      if (canFly && grid) {
+      if (canFly && grid && stage) {
+        const stageTop = stage.getBoundingClientRect().top + window.scrollY;
         const gridTop = grid.getBoundingClientRect().top + window.scrollY;
-        const distance = Math.max(gridTop - 160, 1);
-        progress = Math.min(1, Math.max(0, window.scrollY / distance));
+        const start = Math.max(0, stageTop - 120);
+        const end = Math.max(start + 1, gridTop - 200);
+        progress = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
       }
 
       const flying = progress < 0.985;

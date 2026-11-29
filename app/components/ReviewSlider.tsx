@@ -70,7 +70,7 @@ export function ReviewSlider() {
 
   return (
     <section className="relative border-b border-[#dedede]" aria-live="polite">
-      <SectionWash />
+      <SectionWash tone="pink" />
       <div className="relative mx-auto w-full max-w-[1080px] overflow-hidden">
         <div
           className={`w-full py-20 ${timing} ${opacity}`}

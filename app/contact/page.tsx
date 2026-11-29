@@ -1,4 +1,3 @@
-import { GridWrapper } from "@/app/components/GridWrapper";
 import { BookButton } from "@/app/components/booking/BookButton";
 import { siteMetadata } from "app/data/siteMetadata";
 
@@ -95,143 +94,105 @@ export default function SpeakingPage() {
           </BookButton>
         </section>
 
-        <div className="mx-auto mt-10 grid w-full max-w-[1080px] gap-4 px-2 sm:grid-cols-3 sm:px-8">
-          <img src="/images/dp.jpg" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover object-top" />
-          <img src="/images/isb.webp" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover" />
-          <img src="/images/dp2.jpg" alt="Moiz Hassan" className="h-80 w-full rounded-3xl object-cover object-top" />
-        </div>
-
-        {/* Contact Section */}
-        <GridWrapper>
-          <div className="mx-auto flex max-w-3xl items-center justify-center py-10">
-            <SocialMediaCards />
-          </div>
-        </GridWrapper>
+        <DirectContact />
       </div>
     </div>
   );
 }
 
-function SocialMediaCards() {
-  const socialLinks = [
-    {
-      name: "LinkedIn",
-      url: siteMetadata.linkedin,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M4.75 7.75C4.75 6.09315 6.09315 4.75 7.75 4.75H16.25C17.9069 4.75 19.25 6.09315 19.25 7.75V16.25C19.25 17.9069 17.9069 19.25 16.25 19.25H7.75C6.09315 19.25 4.75 17.9069 4.75 16.25V7.75Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M10.75 16.25V14C10.75 12.7574 11.7574 11.75 13 11.75C14.2426 11.75 15.25 12.7574 15.25 14V16.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M10.75 11.75V16.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.75 11.75V16.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M7.75 8.75V9.25"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: "X",
-      url: siteMetadata.x,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M4.75 7.75C4.75 6.09315 6.09315 4.75 7.75 4.75H16.25C17.9069 4.75 19.25 6.09315 19.25 7.75V16.25C19.25 17.9069 17.9069 19.25 16.25 19.25H7.75C6.09315 19.25 4.75 17.9069 4.75 16.25V7.75Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M9.25 9.25L14.75 14.75M14.75 9.25L9.25 14.75"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      ),
-    },
-    {
-      name: "Email",
-      url: siteMetadata.email,
-      icon: (
-        <svg
-          className="h-10 w-10"
-          viewBox="0 0 24 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M4.75 7.75C4.75 6.09315 6.09315 4.75 7.75 4.75H16.25C17.9069 4.75 19.25 6.09315 19.25 7.75V16.25C19.25 17.9069 17.9069 19.25 16.25 19.25H7.75C6.09315 19.25 4.75 17.9069 4.75 16.25V7.75Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M5.5 8.5L12 13.25L18.5 8.5"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ),
-    },
-  ];
+function DirectContact() {
+  const rows = [
+    { label: "Email", value: "contact@mmoizhassan.com", href: siteMetadata.email, icon: "mail" },
+    { label: "LinkedIn", value: "/in/mmoizhassan", href: siteMetadata.linkedin, icon: "linkedin" },
+    { label: "X", value: "@mmoizhassan", href: siteMetadata.x, icon: "x" },
+    { label: "Location", value: "Lahore, Pakistan", icon: "pin" },
+    { label: "Availability", value: "Remote, on site or hybrid · any time zone", icon: "clock" },
+  ] as const;
 
   return (
-    <div className="mx-auto grid w-full max-w-2xl grid-cols-3 items-stretch gap-4">
-      {socialLinks.map((social) => (
-        <a
-          key={social.name}
-          href={social.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center rounded-2xl border border-[#1faa45]/30 bg-white p-4 text-text-primary transition-all duration-200 hover:border-[#1faa45] hover:text-[#1faa45] hover:shadow-lg"
-          aria-label={social.name}
-        >
-          {social.icon}
-          <span className="mt-2 text-xs font-medium">{social.name}</span>
-        </a>
-      ))}
-    </div>
+    <section className="mx-auto max-w-[680px] px-2 sm:px-4">
+      <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">Or contact me directly</p>
+      <ul className="mt-6 divide-y divide-neutral-300 border-y border-neutral-300">
+        {rows.map((row) => {
+          const body = (
+            <>
+              <span className="flex items-center gap-3">
+                <ContactIcon name={row.icon} />
+                {row.label}
+              </span>
+              <span className="flex items-center gap-2 text-right text-neutral-700">
+                {row.value}
+                {"href" in row ? <ExternalArrow /> : null}
+              </span>
+            </>
+          );
+          const rowClass = "flex items-center justify-between gap-6 px-3 py-4 text-sm transition-colors duration-200 hover:bg-[#e8e6e1]";
+          return (
+            <li key={row.label} className="-mx-3">
+              {"href" in row ? (
+                <a
+                  href={row.href}
+                  target={row.href.startsWith("http") ? "_blank" : undefined}
+                  rel={row.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className={rowClass}
+                >
+                  {body}
+                </a>
+              ) : (
+                <div className={rowClass}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function ContactIcon({ name }: { name: "mail" | "linkedin" | "x" | "pin" | "clock" }) {
+  const common = { width: 16, height: 16, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, "aria-hidden": true } as const;
+  if (name === "mail") {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+        <path d="M4 7l8 6 8-6" />
+      </svg>
+    );
+  }
+  if (name === "linkedin") {
+    return (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.23 0z" />
+      </svg>
+    );
+  }
+  if (name === "x") {
+    return (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z" />
+      </svg>
+    );
+  }
+  if (name === "pin") {
+    return (
+      <svg {...common}>
+        <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+        <circle cx="12" cy="11" r="2" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 8v4.5l3 2" />
+    </svg>
+  );
+}
+
+function ExternalArrow() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M7 17L17 7M9 7h8v8" />
+    </svg>
   );
 }

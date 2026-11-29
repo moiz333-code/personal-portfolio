@@ -5,6 +5,7 @@ import ProjectShowcase, { HeroMonitorStage } from "./components/ProjectShowcase"
 import TechStack, { ServiceCycle } from "./components/TechStack";
 import { ReviewSlider } from "./components/ReviewSlider";
 import { SectionWash } from "./components/SectionWash";
+import { RadiateHeading } from "./components/RadiateHeading";
 
 const logos = ["Luminar", "45 Degrees", "Codecraft", "Frequency", "Oasis", "Northwind"];
 
@@ -59,28 +60,48 @@ export default async function Home() {
 
   return (
     <div>
-      <section className="relative border-t border-[#dedede]">
+      <section id="about" className="relative border-t border-[#dedede]">
         <SectionWash tone="hero" />
-        <div className="relative mx-auto grid max-w-[1080px] items-start gap-10 px-8 pb-8 pt-8 lg:grid-cols-[1fr_1.05fr]">
-        <div>
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-sm">
             <span className="signal-dot" aria-hidden="true" />
             Available for work
           </p>
-          <h1 className="mt-6 max-w-xl text-5xl font-medium leading-[0.98] tracking-tight text-neutral-950 md:text-7xl">
-            Services that deliver results.
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-7 text-neutral-700">
-            Websites, stores, and product builds that bring in customers and turn them into sales. One service, scoped to the job, ready to launch.
-          </p>
-          <div className="mt-8">
-            <BookButton className="inline-flex items-center gap-3 rounded-full bg-black py-2 pl-2 pr-5 text-sm text-white">
-              <img src="/images/dp.jpg" alt="" className="h-8 w-8 rounded-full object-cover object-top" />
-              Book a call with me
-            </BookButton>
+          <p className="mt-6 font-serif text-lg italic text-neutral-500">How I got here</p>
+          <h1 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">About.</h1>
+          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div className="relative mx-auto w-full max-w-md lg:mx-0">
+              <svg className="absolute -right-1 top-6 h-5 w-5 text-neutral-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
+              </svg>
+              <img
+                src="/images/about-stage.jpg"
+                alt="Moiz Hassan speaking on stage"
+                className="aspect-[4/5] w-full -rotate-2 rounded-[28px] object-cover object-[center_18%] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+              />
+              <svg className="absolute -left-2 bottom-14 h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
+              </svg>
+            </div>
+            <div>
+              <h2 className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">Hey, I&apos;m Moiz.</h2>
+              <div className="mt-6 space-y-5 text-[15px] leading-7 text-neutral-800 md:text-base md:leading-8">
+                <p>I was making logos, posts, and brand work in <strong>2019</strong>, before the websites. The paid jobs started on design contests and cold outreach, one brief at a time.</p>
+                <p>Then <strong>WordPress and Shopify</strong>, a site or a store a client could launch, and after that the UI work and the campaigns. A rough page would come in, and I would ship the version people could actually use.</p>
+                <p>Since 2024 I have been <strong>COO at Xaibridge</strong>, delivering websites, stores, and product builds. The question on each job is what has to ship, and when. I work <strong>remote, on site or hybrid</strong>, in any time zone.</p>
+              </div>
+              <div className="mt-8 flex items-end justify-between gap-6 border-t border-neutral-300 pt-5">
+                <p className="flex items-center gap-2 text-sm text-neutral-800">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+                  COO @ Xaibridge
+                </p>
+                <p className="flex items-end gap-2 leading-none">
+                  <span className="font-serif text-5xl tracking-tight text-neutral-950">2019</span>
+                  <span className="pb-1 text-[11px] leading-tight text-neutral-500">since<br />day one</span>
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-        <HeroMonitorStage />
         </div>
       </section>
 
@@ -118,8 +139,45 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="work" className="relative border-b border-[#dedede]">
+      <section id="services" className="relative border-b border-[#dedede]">
         <SectionWash tone="pink" />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-20">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
+            <div>
+              <h2 className="max-w-lg text-5xl font-medium leading-[1.02] tracking-tight md:text-6xl">
+                <span className="text-neutral-400">Services that</span>
+                <span className="block">supercharge your</span>
+                <span className="block">business.</span>
+              </h2>
+              <p className="mt-16 text-sm text-neutral-800">Our Tech Stack</p>
+              <TechStack />
+            </div>
+            <div className="lg:justify-self-end">
+              <ServiceCycle />
+            </div>
+          </div>
+          <div className="mt-20 grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
+            <div>
+              <RadiateHeading className="max-w-xl text-5xl font-medium leading-[0.98] tracking-tight text-neutral-950 md:text-7xl">
+                Services that deliver results.
+              </RadiateHeading>
+              <p className="mt-6 max-w-md text-base leading-7 text-neutral-700">
+                Websites, stores, and product builds that bring in customers and turn them into sales. One service, scoped to the job, ready to launch.
+              </p>
+              <div className="mt-8">
+                <BookButton className="inline-flex items-center gap-3 rounded-full bg-black py-2 pl-2 pr-5 text-sm text-white">
+                  <img src="/images/dp.jpg" alt="" className="h-8 w-8 rounded-full object-cover object-top" />
+                  Book a call with me
+                </BookButton>
+              </div>
+            </div>
+            <HeroMonitorStage />
+          </div>
+        </div>
+      </section>
+
+      <section id="work" className="relative border-b border-[#dedede]">
+        <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-20">
         <h2 className="text-4xl font-medium tracking-tight">Latest Projects</h2>
         <ProjectShowcase />
@@ -133,119 +191,48 @@ export default async function Home() {
 
       <ReviewSlider />
 
-      <section id="services" className="relative border-b border-[#dedede]">
-        <SectionWash tone="pink" />
-        <div className="relative mx-auto grid max-w-[1080px] items-center gap-16 px-8 py-20 lg:grid-cols-2">
-        <div>
-          <h2 className="max-w-lg text-5xl font-medium leading-[1.02] tracking-tight md:text-6xl">
-            <span className="text-neutral-400">Services that</span>
-            <span className="block">supercharge your</span>
-            <span className="block">business.</span>
-          </h2>
-          <p className="mt-16 text-sm text-neutral-800">Our Tech Stack</p>
-          <TechStack />
-        </div>
-        <div className="lg:justify-self-end">
-          <ServiceCycle />
-        </div>
-        </div>
-      </section>
-
-      <section id="about" className="relative border-b border-[#dedede]">
+      <section id="education" className="relative border-b border-[#dedede]">
         <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
-          <p className="font-serif text-lg italic text-neutral-500">How I got here</p>
-          <h2 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">My background.</h2>
-          <div className="mt-12 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div className="relative mx-auto w-full max-w-md lg:mx-0">
-              <svg className="absolute -right-1 top-6 h-5 w-5 text-neutral-800" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
-              </svg>
+          <p className="font-serif text-lg italic text-neutral-500">Academic background</p>
+          <h2 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">Education.</h2>
+          <div className="mt-12 border-t border-neutral-300 pt-8">
+            <div className="flex items-start gap-6">
               <img
-                src="/images/about-stage.jpg"
-                alt="Moiz Hassan speaking on stage"
-                className="aspect-[4/5] w-full -rotate-2 rounded-[28px] object-cover object-[center_18%] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+                src="/images/uopeople-mark.png"
+                alt=""
+                className="mt-1 h-12 w-12 shrink-0 object-contain"
               />
-              <svg className="absolute -left-2 bottom-14 h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
-              </svg>
-            </div>
-            <div>
-              <h3 className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">Hey, I&apos;m Moiz.</h3>
-              <div className="mt-6 space-y-5 text-[15px] leading-7 text-neutral-800 md:text-base md:leading-8">
-                <p>I was making logos, posts, and brand work in <strong>2019</strong>, before the websites. The paid jobs started on design contests and cold outreach, one brief at a time.</p>
-                <p>Then <strong>WordPress and Shopify</strong>, a site or a store a client could launch, and after that the UI work and the campaigns. A rough page would come in, and I would ship the version people could actually use.</p>
-                <p>Since 2024 I have been <strong>COO at Xaibridge</strong>, delivering websites, stores, and product builds. The question on each job is what has to ship, and when. I work <strong>remote, on site or hybrid</strong>, in any time zone.</p>
-              </div>
-              <div className="mt-8 flex items-end justify-between gap-6 border-t border-neutral-300 pt-5">
-                <p className="flex items-center gap-2 text-sm text-neutral-800">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
-                  COO @ Xaibridge
-                </p>
-                <p className="flex items-end gap-2 leading-none">
-                  <span className="font-serif text-5xl tracking-tight text-neutral-950">2019</span>
-                  <span className="pb-1 text-[11px] leading-tight text-neutral-500">since<br />day one</span>
-                </p>
+              <div>
+                <h3 className="font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">Bachelor of Computer Science, BSCS</h3>
+                <p className="mt-2 text-[15px] font-medium text-neutral-800">University of the People</p>
+                <p className="mt-2 text-xs tracking-wide text-neutral-500">Nov 2026 — Present</p>
               </div>
             </div>
+          </div>
+
+          <p className="mt-20 font-serif text-lg italic text-neutral-500">Courses & credentials</p>
+          <h2 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">Certifications.</h2>
+          <div className="mt-12 border-t border-neutral-300 pt-8">
+            <a
+              href="https://gsp.ey.com/shared-certificate/4fd85e4921424c898a0fbaf7b67754b3"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start gap-6"
+            >
+              <img src="/images/microsoft-logo.png" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <span>
+                <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">AI Skills Passport</span>
+                <span className="mt-2 block text-[15px] font-medium text-neutral-800">Microsoft</span>
+                <span className="mt-2 block text-xs tracking-wide text-neutral-500">Oct 2026 · Show credential ↗</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section id="pricing" className="relative border-b border-[#dedede]">
-        <SectionWash tone="pink" />
-        <div className="relative mx-auto max-w-[1080px] px-8 py-16">
-        <h2 className="text-4xl font-medium tracking-tight">Simple pricing. Clear services.</h2>
-        <p className="mt-4 max-w-xl text-neutral-600">Clear costs, no hidden fees. Select from monthly subscriptions or individual project rates.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[
-            ["Subscribe", "Subscribe via stripe & start requesting through my trello board."],
-            ["Request", "Request a service, from a website or store to a product build."],
-            ["Receive", "Receive the work within 48 hours on average."],
-          ].map(([title, text], index) => (
-            <div key={title} className="rounded-3xl border border-black/10 bg-white p-6">
-              <p className="text-sm text-neutral-400">0{index + 1}</p>
-              <h3 className="mt-3 text-xl font-medium">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-neutral-600">{text}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          <article className="rounded-[28px] bg-black p-8 text-white">
-            <p className="text-sm text-white/50">Slots available</p>
-            <h3 className="mt-3 text-3xl font-medium">Unlimited Service</h3>
-            <p className="mt-3 max-w-md text-sm text-white/70">One flat monthly rate for ongoing requests. Ideal when the business needs a steady stream of work.</p>
-            <p className="mt-6 text-4xl font-medium">$8,000 <span className="text-base font-normal text-white/60">/ month</span></p>
-            <ul className="mt-6 space-y-2 text-sm text-white/80">
-              <li>No contracts or commitments</li>
-              <li>Pause or cancel anytime</li>
-              <li>Unlimited requests</li>
-              <li>Avg 48 hour turnaround</li>
-              <li>Framer development</li>
-            </ul>
-            <Link href="/contact" className="mt-8 inline-flex rounded-full bg-white px-5 py-2.5 text-sm text-black">
-              Get Started
-            </Link>
-          </article>
-          <article className="rounded-[28px] border border-black/10 bg-white p-8">
-            <h3 className="text-3xl font-medium">Single Project</h3>
-            <p className="mt-3 max-w-md text-sm text-neutral-600">One scoped service for a single launch. Ideal for a website, a store, or a one-off product.</p>
-            <ul className="mt-6 space-y-2 text-sm text-neutral-700">
-              <li>Clearly defined scope</li>
-              <li>Fixed timeline</li>
-              <li>3 revision rounds</li>
-              <li>Milestone updates</li>
-            </ul>
-            <Link href="/contact" className="mt-8 inline-flex rounded-full bg-black px-5 py-2.5 text-sm text-white">
-              Get quote
-            </Link>
-          </article>
-        </div>
-        </div>
-      </section>
-
       <section id="reviews" className="relative border-b border-[#dedede]">
-        <SectionWash />
+        <SectionWash tone="pink" />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <h2 className="text-4xl font-medium tracking-tight">Hear from what my clients have to say.</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -261,7 +248,7 @@ export default async function Home() {
       </section>
 
       <section id="faq" className="relative border-b border-[#dedede]">
-        <SectionWash tone="pink" />
+        <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <h2 className="text-4xl font-medium tracking-tight">Your questions answered.</h2>
         <div className="mt-8 divide-y divide-black/10 border-y border-black/10">
@@ -293,7 +280,7 @@ export default async function Home() {
       </section>
 
       <section className="relative border-b border-[#dedede]">
-        <SectionWash />
+        <SectionWash tone="pink" />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-4xl font-medium tracking-tight">From my blog, notes on the work.</h2>

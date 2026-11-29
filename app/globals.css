@@ -312,3 +312,19 @@ blockquote p {
     animation: none;
   }
 }
+
+/* The Short fades the line in, then lets it hold. */
+@media (prefers-reduced-motion: no-preference) {
+  .line-fade.is-on {
+    animation: line-fade 1.6s cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+}
+
+@keyframes line-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

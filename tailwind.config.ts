@@ -10,8 +10,9 @@ export default {
           "0 0 0 1px rgba(14, 22, 34, 0.1), 0 2px 4px 0 rgba(0, 0, 0, 0.06)",
       },
       fontFamily: {
-        sans: "var(--font-geist-sans), system-ui, sans-serif",
-        mono: ["var(--font-geist-mono)"],
+        sans: "var(--font-manrope), system-ui, sans-serif",
+        serif: "var(--font-newsreader), Georgia, serif",
+        mono: ["var(--font-azeret)", "ui-monospace", "monospace"],
       },
       colors: {
         "bg-primary": "#F7F7F8",

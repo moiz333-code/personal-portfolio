@@ -5,9 +5,28 @@ import { siteMetadata } from "app/data/siteMetadata";
 import { Footer } from "./components/Footer";
 import { BookingProvider } from "./components/booking/BookingProvider";
 import { cx } from "./lib/utils";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
+import { Azeret_Mono, Manrope, Newsreader } from "next/font/google";
 import Script from "next/script";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-newsreader",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-manrope",
+});
+
+const azeretMono = Azeret_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-azeret",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -43,7 +62,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-[#f4f4f4] ${GeistMono.variable} ${GeistSans.variable}`}
+      className={`bg-[#f4f4f4] ${newsreader.variable} ${manrope.variable} ${azeretMono.variable}`}
     >
       <body className={cx("relative isolate flex min-h-screen flex-col font-sans text-neutral-950")}>
         <BookingProvider>

@@ -9,14 +9,14 @@ import { useBooking } from "./booking/BookingProvider";
 const links = [
   { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
-  { name: "Work", href: "/#work" },
   { name: "Services", href: "/#services" },
+  { name: "Work", href: "/#work" },
   { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/contact" },
   { name: "Blog", href: "/blog" },
 ];
 
-const sectionOrder = ["work", "services", "about"] as const;
+const sectionOrder = ["about", "services", "work"] as const;
 
 export default function Navbar() {
   const path = usePathname();
