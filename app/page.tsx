@@ -213,18 +213,33 @@ export default async function Home() {
 
           <p className="mt-20 font-serif text-lg italic text-neutral-500">Courses & credentials</p>
           <h2 className="mt-2 font-serif text-5xl tracking-tight text-neutral-950 md:text-7xl">Certifications.</h2>
-          <div className="mt-12 border-t border-neutral-300 pt-8">
+          <div className="mt-12 divide-y divide-neutral-300 border-t border-neutral-300">
+            <a
+              href="https://omp.dub.ai/certificate/xsJaS4oy0Rf2"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start gap-6 py-8"
+            >
+              <img src="/images/dff-logo.png" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <span>
+                <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">One Million Prompters - Certificate of Completion</span>
+                <span className="mt-2 block text-[15px] font-medium text-neutral-800">DUBAI FUTURE FOUNDATION</span>
+                <span className="mt-2 block text-xs tracking-wide text-neutral-500">Nov 2026 · Show credential ↗</span>
+                <span className="mt-2 block text-[11px] leading-5 tracking-wide text-neutral-500">Large Language Models (LLM), Prompt Engineering, Generative AI, Artificial Intelligence (AI)</span>
+              </span>
+            </a>
             <a
               href="https://gsp.ey.com/shared-certificate/4fd85e4921424c898a0fbaf7b67754b3"
               target="_blank"
               rel="noreferrer"
-              className="flex items-start gap-6"
+              className="flex items-start gap-6 py-8"
             >
               <img src="/images/microsoft-logo.png" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">AI Skills Passport</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">Microsoft</span>
                 <span className="mt-2 block text-xs tracking-wide text-neutral-500">Oct 2026 · Show credential ↗</span>
+                <span className="mt-2 block text-[11px] leading-5 tracking-wide text-neutral-500">Generative AI, Generative AI for Services Professionals, AI and Business and Entrepreneurship, AI Ethics</span>
               </span>
             </a>
           </div>
