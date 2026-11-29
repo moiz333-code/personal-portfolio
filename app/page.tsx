@@ -9,6 +9,16 @@ import { RadiateHeading } from "./components/RadiateHeading";
 
 const logos = ["Luminar", "45 Degrees", "Codecraft", "Frequency", "Oasis", "Northwind"];
 
+const clientResults = [
+  { value: "300+", label: "CRMs" },
+  { value: "700+", label: "CRM automations" },
+  { value: "40+", label: "SaaS products" },
+  { value: "40%", label: "Business cost reduced to this" },
+  { value: "20+", label: "Fintech projects" },
+  { value: "30+", label: "Payment gateways and solutions" },
+  { value: "10+", label: "Email automations that lift sales by up to 60%" },
+];
+
 const reviews = [
   {
     quote: "The new site cut our customer support tickets in half. It's been a game-changer for us.",
@@ -136,6 +146,30 @@ export default async function Home() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="results" className="relative border-b border-[#dedede]">
+        <SectionWash />
+        <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
+          <p className="font-serif text-lg italic text-neutral-500">The last 3 years</p>
+          <h2 className="mt-2 max-w-3xl font-serif text-5xl tracking-tight text-neutral-950 md:text-6xl">
+            Quality services delivered for clients.
+          </h2>
+          <p className="mt-6 max-w-xl text-base leading-7 text-neutral-700">
+            CRM systems, SaaS products, fintech builds, payment gateways, and email automation shipped for client businesses.
+          </p>
+          <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
+            {clientResults.map((item, index) => (
+              <div
+                key={item.label}
+                className={`rounded-3xl border border-black/10 bg-white p-6 ${index < 4 ? "lg:col-span-3" : "lg:col-span-4"} ${index === clientResults.length - 1 ? "sm:col-span-2" : ""}`}
+              >
+                <dt className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">{item.value}</dt>
+                <dd className="mt-2 text-sm leading-5 text-neutral-600">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
