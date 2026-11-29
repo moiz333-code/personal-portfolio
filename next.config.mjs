@@ -7,7 +7,18 @@ if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
 }
 
 /** @type {import('next').NextConfig} */
+const XAILEAD_ORIGIN = "https://app-production-b8410e18.up.railway.app";
+
 const config = {
+  // XaiLead runs on Railway with basePath /xailead; serve it at mmoizhassan.com/xailead.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/xailead", destination: `${XAILEAD_ORIGIN}/xailead` },
+        { source: "/xailead/:path*", destination: `${XAILEAD_ORIGIN}/xailead/:path*` },
+      ],
+    };
+  },
   async redirects() {
     return [
       {
