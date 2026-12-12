@@ -1,9 +1,9 @@
 export const siteMetadata = {
-  title: "M Moiz Hassan",
+  title: "M Moiz Hassan | COO at Xaibridge",
   author: "Moiz Hassan",
-  headerTitle: "Moiz's Portfolio",
+  headerTitle: "M Moiz Hassan",
   description:
-    "I'm Moiz Hassan, a WordPress developer and Shopify expert. Welcome to my corner of the internet!",
+    "M Moiz Hassan is COO at Xaibridge. We build custom in-house CRMs, AI systems, and business automations that cut cost and replace expensive platforms.",
   language: "en-us",
   siteUrl: "https://mmoizhassan.com",
   siteRepo: "https://github.com/moiz333-code/personal-portfolio",

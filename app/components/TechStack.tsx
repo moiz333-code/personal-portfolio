@@ -78,7 +78,7 @@ function Logo({ label, title }: { label: keyof typeof paths; title?: string }) {
 
 function Row() {
   return (
-    <div className="flex shrink-0 gap-2 pr-2">
+    <div className="flex shrink-0 gap-1">
       <Logo label="Next.js" />
       <Logo label="React" />
       <Logo label="TypeScript" />
@@ -142,9 +142,9 @@ function Row() {
   );
 }
 
-function ToolsRow() {
+function ToolsLogos() {
   return (
-    <div className="flex shrink-0 gap-2 pr-2">
+    <>
       <Logo label="Stripe" />
       <Logo label="Shopify" />
       <Tile label="WooCommerce">
@@ -163,16 +163,50 @@ function ToolsRow() {
       <Logo label="After Effects" title="Adobe After Effects" />
       <Logo label="Premiere Pro" title="Adobe Premiere Pro" />
       <Logo label="Trustpilot" />
+      <Logo label="WordPress" />
+      <Logo label="GitHub" />
+      <Logo label="Docker" />
+      <Logo label="AWS" />
+      <Logo label="Vercel" />
+      <Logo label="Claude" />
+      <Logo label="Python" />
+      <Logo label="TypeScript" />
+      <Logo label="React" />
+    </>
+  );
+}
+
+function ToolsRow() {
+  return (
+    <div className="flex shrink-0 gap-1">
+      <ToolsLogos />
+      <ToolsLogos />
     </div>
   );
 }
 
-function Track({ reverse, children }: { reverse?: boolean; children: React.ReactNode }) {
+const TOP_MARQUEE_SECONDS = 48;
+
+function Track({
+  reverse,
+  durationSec = TOP_MARQUEE_SECONDS,
+  trackRef,
+  children,
+}: {
+  reverse?: boolean;
+  durationSec?: number;
+  trackRef?: React.RefObject<HTMLDivElement | null>;
+  children: React.ReactNode;
+}) {
   return (
     <div className="overflow-hidden">
-      <div className={`${reverse ? "stack-marquee-reverse" : "stack-marquee"} flex w-max`}>
+      <div
+        ref={trackRef}
+        className={`${reverse ? "stack-marquee-reverse" : "stack-marquee"} flex w-max`}
+        style={{ animationDuration: `${durationSec}s` }}
+      >
         {children}
-        <div className="contents" aria-hidden="true">
+        <div className="flex shrink-0" aria-hidden="true">
           {children}
         </div>
       </div>
@@ -367,14 +401,34 @@ export function ServiceCycle() {
 
 export default function TechStack() {
   const [tip, setTip] = useState<Tip | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const [bottomDuration, setBottomDuration] = useState(TOP_MARQUEE_SECONDS);
+
+  useEffect(() => {
+    function syncSpeeds() {
+      const top = topRef.current;
+      const bottom = bottomRef.current;
+      if (!top || !bottom) return;
+      const topWidth = top.scrollWidth;
+      const bottomWidth = bottom.scrollWidth;
+      if (topWidth <= 0 || bottomWidth <= 0) return;
+      // Same px/s as the upper row: duration scales with track width.
+      setBottomDuration(TOP_MARQUEE_SECONDS * (bottomWidth / topWidth));
+    }
+
+    syncSpeeds();
+    window.addEventListener("resize", syncSpeeds);
+    return () => window.removeEventListener("resize", syncSpeeds);
+  }, []);
 
   return (
     <TipContext.Provider value={setTip}>
-      <div className="mt-4 space-y-4">
-        <Track>
+      <div className="mt-4 space-y-1">
+        <Track trackRef={topRef}>
           <Row />
         </Track>
-        <Track reverse>
+        <Track reverse trackRef={bottomRef} durationSec={bottomDuration}>
           <ToolsRow />
         </Track>
       </div>

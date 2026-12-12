@@ -78,12 +78,12 @@ export default function SpeakingPage() {
       <title>Contact | M Moiz Hassan</title>
       <div className="relative space-y-16">
         <section className="mx-auto mt-14 max-w-[680px] px-2 sm:px-4">
-          <p className="font-serif text-lg italic text-neutral-600">Let&apos;s connect</p>
+          <p className="serif-label">Let&apos;s connect</p>
           <h1 className="mt-3 font-serif text-5xl font-medium tracking-tight text-neutral-950 sm:text-6xl md:text-7xl">
             Get in touch.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-neutral-700 sm:text-lg">
-            Hire a service for remote, on-site, or hybrid work in any time zone. I take full-time roles and one-off website, WordPress, and Shopify builds that stay affordable and ready to scale. Need a fast launch? Tell me what you need and when it has to go live.
+            Hire us for remote, on-site, or hybrid work in any time zone. We take full-time roles and one-off website, WordPress, and Shopify builds that stay affordable and ready to scale. Need a fast launch? Tell us what you need and when it has to go live.
           </p>
           <BookButton className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -111,7 +111,7 @@ function DirectContact() {
 
   return (
     <section className="mx-auto max-w-[680px] px-2 sm:px-4">
-      <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">Or contact me directly</p>
+      <p className="text-xs uppercase tracking-[0.18em] text-neutral-500">Or contact us directly</p>
       <ul className="mt-6 divide-y divide-neutral-300 border-y border-neutral-300">
         {rows.map((row) => {
           const body = (

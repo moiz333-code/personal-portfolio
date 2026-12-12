@@ -5,27 +5,28 @@ import { siteMetadata } from "app/data/siteMetadata";
 import { Footer } from "./components/Footer";
 import { BookingProvider } from "./components/booking/BookingProvider";
 import { cx } from "./lib/utils";
-import { Azeret_Mono, Manrope, Newsreader } from "next/font/google";
+import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 
-const newsreader = Newsreader({
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const playfair = Playfair_Display({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-serif",
 });
 
-const manrope = Manrope({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-manrope",
-});
-
-const azeretMono = Azeret_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-azeret",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -62,9 +63,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-[#f4f4f4] ${newsreader.variable} ${manrope.variable} ${azeretMono.variable}`}
+      className={`bg-[#f4f4f4] ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
-      <body className={cx("relative isolate flex min-h-screen flex-col font-sans text-neutral-950")}>
+      <body className={cx("relative isolate flex min-h-screen flex-col font-sans text-neutral-950", inter.className)}>
         <BookingProvider>
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-[1080px] -translate-x-1/2 border-x border-[#dedede]" />
           <Navbar />

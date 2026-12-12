@@ -246,7 +246,14 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
 
           <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
             {notice ? <p className="mb-3 rounded-2xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{notice}</p> : null}
-            {loadError ? <p className="text-sm text-red-700">{loadError}</p> : null}
+            {loadError ? (
+              <div className="rounded-2xl bg-red-50 px-3 py-3 text-sm text-red-800">
+                <p>{loadError}</p>
+                <a href="/api/book/google/start" className="mt-2 inline-block font-medium underline">
+                  Reconnect Google Calendar
+                </a>
+              </div>
+            ) : null}
             {loading && !schedule ? <p className="py-16 text-center text-sm text-[#6f675d]">Loading open times…</p> : null}
 
             {schedule && step === "date" ? (
@@ -256,7 +263,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                     <a href="/api/book/google/start" className="font-medium underline">
                       Connect Google Calendar
                     </a>{" "}
-                    so new meetings land on your calendar.
+                    so busy times stay blocked and new meetings land on your calendar.
                   </p>
                 ) : null}
                 <div className="flex items-center justify-between">

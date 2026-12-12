@@ -3,7 +3,8 @@ const isBuild = process.argv.indexOf("build") !== -1;
 if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
   process.env.VELITE_STARTED = "1";
   const { build } = await import("velite");
-  await build({ watch: isDev, clean: !isDev });
+  // watch:false avoids concurrent writes that corrupt .velite/posts.json
+  await build({ watch: false, clean: true });
 }
 
 /** @type {import('next').NextConfig} */

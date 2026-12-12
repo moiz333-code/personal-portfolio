@@ -5,18 +5,20 @@ import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBooking } from "./booking/BookingProvider";
+import { SHOW_PROJECTS } from "app/data/featureFlags";
 
 const links = [
-  { name: "Home", href: "/" },
+  { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
-  { name: "Services", href: "/#services" },
   { name: "Work", href: "/#work" },
-  { name: "Projects", href: "/projects" },
-  { name: "Contact", href: "/contact" },
+  { name: "Services", href: "/#services" },
+  ...(SHOW_PROJECTS ? [{ name: "Projects", href: "/projects" }] : []),
+  { name: "Contact", href: "/#contact" },
   { name: "Blog", href: "/blog" },
 ];
 
-const sectionOrder = ["about", "services", "work"] as const;
+const sectionOrder = ["home", "about", "work", "services", "contact"] as const;
+const hashSections = new Set(sectionOrder);
 
 export default function Navbar() {
   const path = usePathname();
@@ -58,13 +60,19 @@ export default function Navbar() {
     function selectionFromRoute() {
       if (path.startsWith("/blog")) return "Blog";
       if (path.startsWith("/contact")) return "Contact";
-      if (path.startsWith("/projects")) return "Projects";
+      if (SHOW_PROJECTS && path.startsWith("/projects")) return "Projects";
       if (path !== "/") return null;
       const hash = window.location.hash.replace("#", "");
-      if (hash === "about" || hash === "work" || hash === "services") {
+      if (hashSections.has(hash as (typeof sectionOrder)[number])) {
         return hash.charAt(0).toUpperCase() + hash.slice(1);
       }
       return "Home";
+    }
+
+    function syncHash(sectionId: string) {
+      const next = `#${sectionId}`;
+      if (window.location.hash === next) return;
+      window.history.replaceState(null, "", next);
     }
 
     function sync(name: string | null) {
@@ -82,15 +90,16 @@ export default function Navbar() {
     function selectionFromScroll() {
       if (path !== "/") return selectionFromRoute();
       const marker = window.innerHeight * 0.35;
-      let name = "Home";
-      for (const id of sectionOrder) {
-        const section = document.getElementById(id);
+      let id: (typeof sectionOrder)[number] = "home";
+      for (const sectionId of sectionOrder) {
+        const section = document.getElementById(sectionId);
         if (!section) continue;
         if (section.getBoundingClientRect().top <= marker) {
-          name = id.charAt(0).toUpperCase() + id.slice(1);
+          id = sectionId;
         }
       }
-      return name;
+      syncHash(id);
+      return id.charAt(0).toUpperCase() + id.slice(1);
     }
 
     function settle() {
@@ -158,7 +167,7 @@ export default function Navbar() {
           }}
         />
 
-        <Link href="/" className="relative z-10 mr-6 shrink-0" aria-label="Moiz Hassan, back to top">
+        <Link href="/#home" className="relative z-10 mr-6 shrink-0" aria-label="Moiz Hassan, back to top">
           <img src="/images/navbar-avatar.png" alt="" className="h-11 w-11 rounded-full object-cover object-[center_18%] ring-1 ring-black/5" />
           <span className="absolute right-0 top-0.5 h-3 w-3 rounded-full bg-[#22C55E] ring-2 ring-white" />
         </Link>
@@ -197,8 +206,8 @@ export default function Navbar() {
                 selectedRef.current = link.name;
                 setSelected(link.name);
               }}
-              className={`relative z-10 flex h-11 items-center px-4 text-[15px] text-[#1f1f1f] ${
-                selected === link.name ? "font-semibold" : "font-normal"
+              className={`relative z-10 flex h-11 items-center px-4 text-[15px] tracking-tight text-neutral-950 ${
+                selected === link.name ? "font-medium" : "font-normal"
               }`}
             >
               {link.name}
@@ -210,7 +219,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openBooking}
-            className="flex h-11 items-center gap-2 rounded-full bg-[#0a0a0a] pl-4 pr-5 text-[15px] font-semibold text-[#edeee1] shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#242424]"
+            className="flex h-11 items-center gap-2 rounded-full bg-neutral-950 pl-4 pr-5 text-[15px] font-medium tracking-tight text-[#edeee1] shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-neutral-800"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
@@ -234,16 +243,20 @@ export default function Navbar() {
       <Dialog open={open} onClose={() => setOpen(false)} className="pointer-events-auto fixed inset-0 z-50 bg-[#f4f4f4] text-neutral-950 lg:hidden">
         <DialogPanel className="flex h-full flex-col px-6 py-6">
           <div className="flex items-center justify-between">
-            <span className="text-lg font-medium">Moiz Hassan</span>
+            <span className="font-serif text-xl tracking-tight text-neutral-950">Moiz Hassan</span>
             <CloseButton className="rounded-full border border-black/10 p-2" aria-label="Close menu">
               <svg viewBox="0 0 16 16" className="h-5 w-5" fill="currentColor" aria-hidden="true">
                 <path d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z" />
               </svg>
             </CloseButton>
           </div>
-          <div className="mt-10 flex flex-col gap-1 text-3xl">
+          <div className="mt-10 flex flex-col gap-1">
             {links.map((link) => (
-              <Link key={link.name} href={link.href} className="py-2">
+              <Link
+                key={link.name}
+                href={link.href}
+                className="py-2 font-serif text-3xl tracking-tight text-neutral-950"
+              >
                 {link.name}
               </Link>
             ))}
@@ -253,7 +266,7 @@ export default function Navbar() {
                 setOpen(false);
                 openBooking();
               }}
-              className="mt-6 flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-5 py-3 text-base font-semibold text-[#edeee1]"
+              className="mt-6 flex w-fit items-center gap-2 rounded-full bg-neutral-950 px-5 py-3 text-base font-medium tracking-tight text-[#edeee1]"
             >
               Let’s talk
             </button>

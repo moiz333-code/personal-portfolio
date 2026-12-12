@@ -1,10 +1,5 @@
-import {
-  extractUniqueBlogCategories,
-  fetchAndSortBlogPosts,
-} from "app/lib/utils";
-// import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
+import { fetchAndSortBlogPosts } from "app/lib/utils";
 import { BlogPostList } from "@/app/components/BlogPostList";
-import { CategorySelect } from "@/app/components/CategorySelect";
 
 export default async function CategoryPage({
   params,
@@ -12,10 +7,6 @@ export default async function CategoryPage({
   params: Promise<{ category: string }>;
 }) {
   const allPublishedBlogPosts = fetchAndSortBlogPosts();
-  const categories = Array.from(
-    extractUniqueBlogCategories(allPublishedBlogPosts),
-  );
-
   const category = (await params).category
     ? (await params).category.toLowerCase()
     : "";
@@ -30,20 +21,16 @@ export default async function CategoryPage({
   });
 
   return (
-    <div className="mt-[100px] w-full space-y-[80px]">
+    <div className="mx-auto max-w-[1080px] space-y-14 px-8 pb-20 pt-8 md:space-y-16 md:pt-10">
       <title>{category} Articles</title>
-      <h1 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]">
-        {`Articles about ${category || "Unknown Category"}`}
-      </h1>
-
-      <CategorySelect categories={categories} currentCategory={category} />
+      <header>
+        <p className="serif-label">Writing & notes</p>
+        <h1 className="mt-2 font-serif text-5xl font-bold tracking-tight text-neutral-950 md:text-7xl">
+          {`${category || "Blog"}.`}
+        </h1>
+      </header>
 
       <BlogPostList posts={categoryPosts} />
-      {/* <NewsletterSignUp
-        title={`Stay updated on ${category} articles`}
-        description={`Sign up to receive notifications about new blog posts, insights, and exclusive content directly in your inbox.`}
-        buttonText="Get Notified"
-      /> */}
     </div>
   );
 }

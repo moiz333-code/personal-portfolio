@@ -1,46 +1,50 @@
 import Link from "next/link";
 import clsx from "clsx";
+import type { CSSProperties } from "react";
+import { blogGradientFor } from "app/lib/blogGradient";
+import { BlogGradientArt } from "./BlogGradientArt";
 
 type FeaturedBlogCardProps = {
   slug: string;
-  imageName: string;
+  imageName?: string;
   title: string;
   summary: string;
   className?: string;
+  style?: CSSProperties;
 };
 
 export function FeaturedBlogCard({
   slug,
-  imageName,
   title,
   summary,
   className,
+  style,
 }: FeaturedBlogCardProps) {
+  const gradient = blogGradientFor(slug);
+
   return (
-    <li
-      className={clsx(
-        "z-50 flex h-full flex-col rounded-3xl border border-border-primary bg-bg-primary p-2",
-        className,
-      )}
-    >
+    <li className={clsx("z-50 flex flex-col", className)} style={style}>
       <Link
-        className="flex h-full flex-col rounded-2xl"
+        className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-white"
         href={`/blog/${slug}`}
         prefetch={true}
       >
-        <img
-          src={
-            `/blog/${imageName}` ||
-            "https://image.isu.pub/190918160849-8822f46c79620853d26cb2aad7175839/jpg/page_1_thumb_large.jpg"
-          }
-          alt=""
-          className="h-[280px] rounded-2xl object-cover md:h-[225px]"
-        />
-        <div className="my-4 flex w-full flex-grow flex-col space-y-4 text-balance px-4">
-          <h2 className="text-lg font-medium leading-7 tracking-tight text-slate-900">
+        <div
+          className="relative flex h-[200px] shrink-0 flex-col justify-end overflow-hidden p-5"
+          style={{ background: gradient.background }}
+        >
+          <BlogGradientArt slug={slug} gradient={gradient} size="card" />
+          <p
+            className="relative line-clamp-3 pr-14 font-serif text-lg font-semibold leading-snug tracking-tight md:text-xl"
+            style={{ color: gradient.ink }}
+          >
             {title}
-          </h2>
-          <p className="flex-grow leading-7 text-text-secondary">{summary}</p>
+          </p>
+        </div>
+        <div className="flex h-[128px] shrink-0 flex-col px-5 py-4">
+          <p className="line-clamp-3 text-[15px] leading-7 text-neutral-800 md:text-base md:leading-8">
+            {summary}
+          </p>
         </div>
       </Link>
     </li>

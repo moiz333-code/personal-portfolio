@@ -1,0 +1,35 @@
+---
+title: "Fine-Tuned Small Models"
+publishedAt: 2026-12-06
+summary: "A small model trained on your one task, which beats a large rented one at it and costs almost nothing to run afterwards."
+imageName: services-cover.jpg
+categories: ["Services"]
+draft: false
+---
+
+By the team at XAIBRIDGE
+
+## Why this gets built
+
+A large rented model is expensive when the job is narrow. A small model trained on your cases often wins on quality and cost for that one task.
+
+## What we build
+
+- Dataset from your labelled history, or built with you if it does not exist yet.
+- Fine-tune of a small model on that single task.
+- Eval set that proves it beats the hosted baseline.
+- Serving path that keeps unit cost near zero.
+- Fallback to a larger model only when confidence is low.
+
+## What ships
+
+- Trained small model for your task
+- Eval report against the hosted baseline
+- Serving setup and fallback rules
+- Retrain notes for the next data batch
+
+## Next step
+
+Share a sample of labelled cases. We will say whether fine-tuning pays before any training starts.
+
+Want this built? [See the full service page](/services/fine-tuned-small-models) or [book a call](/#contact).

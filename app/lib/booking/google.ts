@@ -84,10 +84,21 @@ export async function exchangeCode(code: string, redirectUri: string) {
 async function accessToken() {
   const stored = await readGoogleAuth();
   if (!stored || !googleConfigured()) return null;
-  const client = oauthClient();
-  client.setCredentials({ refresh_token: stored.refresh_token });
-  const token = await client.getAccessToken();
-  return token.token ?? null;
+  try {
+    const client = oauthClient();
+    client.setCredentials({ refresh_token: stored.refresh_token });
+    const token = await client.getAccessToken();
+    return token.token ?? null;
+  } catch (error) {
+    // invalid_grant / revoked refresh token must not crash slot loading
+    console.error("Google access token failed", error);
+    return null;
+  }
+}
+
+/** True only when a refresh token can still mint an access token. */
+export async function googleConnectionLive() {
+  return Boolean(await accessToken());
 }
 
 async function googleFetch(url: string, token: string, init?: RequestInit) {

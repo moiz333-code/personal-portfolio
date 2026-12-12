@@ -1,6 +1,10 @@
+import { notFound } from "next/navigation";
 import { projects } from "app/data/projects";
+import { SHOW_PROJECTS } from "app/data/featureFlags";
 
 export default function ProjectPage() {
+  if (!SHOW_PROJECTS) notFound();
+
   return (
     <div className="pb-24">
       <section className="mx-auto max-w-[1080px] px-8 pt-8">
