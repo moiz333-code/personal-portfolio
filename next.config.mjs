@@ -23,6 +23,18 @@ const config = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "muhammadmoizhassan.com" }],
+        destination: "https://mmoizhassan.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.muhammadmoizhassan.com" }],
+        destination: "https://mmoizhassan.com/:path*",
+        permanent: true,
+      },
+      {
         source: "/archives/v1",
         destination: "https://wizardly-payne-b3707b.netlify.app/",
         permanent: true,
