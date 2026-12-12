@@ -3,7 +3,6 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 src = Image.open(root / "public/images/navbar-avatar.png").convert("RGBA")
-print("src", src.size)
 
 size = 256
 w, h = src.size
@@ -37,6 +36,25 @@ ring.ellipse(
 
 out_icon = root / "app/icon.png"
 out_apple = root / "app/apple-icon.png"
+out_ico = root / "app/favicon.ico"
+public_ico = root / "public/favicon.ico"
+
 canvas.save(out_icon, "PNG")
 canvas.save(out_apple, "PNG")
-print("wrote", out_icon, out_apple, canvas.size)
+
+# Multi-size ICO — browsers still request /favicon.ico first
+ico_sizes = [(16, 16), (32, 32), (48, 48)]
+canvas.save(
+    out_ico,
+    format="ICO",
+    sizes=ico_sizes,
+)
+public_ico.parent.mkdir(parents=True, exist_ok=True)
+canvas.save(
+    public_ico,
+    format="ICO",
+    sizes=ico_sizes,
+)
+
+print("wrote", out_icon.name, out_apple.name, out_ico.name, public_ico)
+print("favicon.ico bytes", out_ico.stat().st_size)
