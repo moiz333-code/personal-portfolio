@@ -37,10 +37,11 @@ export const metadata: Metadata = {
   description: siteMetadata.description,
   icons: {
     icon: [
-      { url: "/icon.png", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png?v=5", type: "image/png", sizes: "256x256" },
+      { url: "/favicon.ico?v=5", sizes: "any" },
     ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+    shortcut: "/favicon.png?v=5",
+    apple: [{ url: "/apple-icon.png?v=5", type: "image/png" }],
   },
   openGraph: {
     title: siteMetadata.title,
