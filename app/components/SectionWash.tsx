@@ -8,7 +8,7 @@ export function SectionWash({ tone = "blue" }: { tone?: "hero" | "blue" | "pink"
   const isHero = tone === "hero";
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <div
         className={`absolute rounded-full blur-[80px] ${
           isHero

@@ -85,7 +85,7 @@ function FullStackSticker() {
 
 export function HomeHero() {
   return (
-    <section id="home" className="relative -mt-24 pt-24">
+    <section id="home" className="relative -mt-24 overflow-x-clip pt-24">
       <SectionWash tone="hero" />
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1080px] flex-col items-center justify-center overflow-hidden px-8 py-16 text-center md:py-20">

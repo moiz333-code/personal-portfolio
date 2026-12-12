@@ -20,7 +20,7 @@ export function Footer(): JSX.Element {
   const showContactBlock = pathname === "/" || pathname.startsWith("/contact");
 
   return (
-    <footer className="relative border-t border-[#dedede] text-neutral-950">
+    <footer className="relative overflow-x-clip border-t border-[#dedede] text-neutral-950">
       {showContactBlock ? (
         <>
           <SectionWash />

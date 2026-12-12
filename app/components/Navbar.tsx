@@ -138,9 +138,9 @@ export default function Navbar() {
   }, [path]);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex w-full justify-center px-4 sm:px-6">
       <nav
-        className="pointer-events-auto relative mx-auto flex h-14 w-fit max-w-[calc(100%-2rem)] items-center gap-2 rounded-full p-1.5"
+        className="pointer-events-auto relative flex h-14 w-fit max-w-full items-center gap-1.5 rounded-full p-1.5 sm:gap-2"
         aria-label="Menu bar"
         style={{
           backgroundColor: "rgba(247, 244, 236, 0.62)",
@@ -167,7 +167,7 @@ export default function Navbar() {
           }}
         />
 
-        <Link href="/#home" className="relative z-10 mr-6 shrink-0" aria-label="Moiz Hassan, back to top">
+        <Link href="/#home" className="relative z-10 shrink-0 lg:mr-5" aria-label="Moiz Hassan, back to top">
           <img src="/images/navbar-avatar.png" alt="" className="h-11 w-11 rounded-full object-cover object-[center_18%] ring-1 ring-black/5" />
           <span className="absolute right-0 top-0.5 h-3 w-3 rounded-full bg-[#22C55E] ring-2 ring-white" />
         </Link>

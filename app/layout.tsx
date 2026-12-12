@@ -65,7 +65,7 @@ export default function RootLayout({
       lang="en"
       className={`bg-[#f4f4f4] ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
-      <body className={cx("relative isolate flex min-h-screen flex-col font-sans text-neutral-950", inter.className)}>
+      <body className={cx("relative isolate flex min-h-screen flex-col overflow-x-hidden font-sans text-neutral-950", inter.className)}>
         <BookingProvider>
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-[1080px] -translate-x-1/2 border-x border-[#dedede]" />
           <Navbar />

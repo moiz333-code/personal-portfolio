@@ -49,7 +49,7 @@ export function ExperienceSection() {
   const [openId, setOpenId] = useState(experiences[0]?.id ?? "");
 
   return (
-    <section id="work" className="relative border-b border-[#dedede]">
+    <section id="work" className="relative overflow-x-clip border-b border-[#dedede]">
       <SectionWash tone="pink" />
       <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-28">
         <p className="serif-label">Where we have worked</p>

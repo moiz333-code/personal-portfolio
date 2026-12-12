@@ -17,7 +17,7 @@ function ServiceIcon({ icon, color }: { icon: (typeof services)[number]["icon"];
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative border-b border-[#dedede]">
+    <section id="services" className="relative overflow-x-clip border-b border-[#dedede]">
       <SectionWash />
       <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-28">
         <p className="serif-label">What we take on</p>

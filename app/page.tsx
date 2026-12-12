@@ -34,7 +34,7 @@ export default function Home() {
     <div>
       <HomeHero />
 
-      <section className="relative border-y border-[#dedede] py-14 md:py-16">
+      <section className="relative overflow-x-clip border-y border-[#dedede] py-14 md:py-16">
         <SectionWash />
         <div className="relative mx-auto w-full max-w-[1080px] px-8">
           <p className="mb-8 text-center text-[11px] font-medium tracking-[0.22em] text-neutral-400 uppercase md:mb-10">
@@ -62,7 +62,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="relative border-b border-[#dedede]">
+      <section id="about" className="relative overflow-x-clip border-b border-[#dedede]">
         <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
           <p className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1 text-sm">
@@ -122,7 +122,7 @@ export default function Home() {
 
       <ServicesSection />
 
-      <section id="results" className="relative border-b border-[#dedede]">
+      <section id="results" className="relative overflow-x-clip border-b border-[#dedede]">
         <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
           <p className="serif-label">Results from the last 3 years</p>
@@ -136,7 +136,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="tools" className="relative border-b border-[#dedede]">
+      <section id="tools" className="relative overflow-x-clip border-b border-[#dedede]">
         <SectionWash tone="pink" />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
           <p className="serif-label">Languages, platforms and products</p>
@@ -168,7 +168,7 @@ export default function Home() {
         </section>
       ) : null}
 
-      <section id="education" className="relative border-b border-[#dedede]">
+      <section id="education" className="relative overflow-x-clip border-b border-[#dedede]">
         <SectionWash />
         <div className="relative mx-auto max-w-[1080px] px-8 py-16 md:py-20">
           <p className="serif-label">Academic background</p>
