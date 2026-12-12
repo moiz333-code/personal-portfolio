@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
 import paths from "./stack-paths.json";
 
 const colors: Record<keyof typeof paths, string> = {
@@ -195,7 +202,7 @@ function Track({
 }: {
   reverse?: boolean;
   durationSec?: number;
-  trackRef?: React.RefObject<HTMLDivElement | null>;
+  trackRef?: Ref<HTMLDivElement>;
   children: React.ReactNode;
 }) {
   return (

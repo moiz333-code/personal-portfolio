@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 type ResultItem = {
   value: string;
@@ -78,7 +78,7 @@ export function ResultsCards({ items }: { items: ResultItem[] }) {
           className={`result-card rounded-3xl border border-black/10 bg-white p-6 ${
             index < 4 ? "lg:col-span-3" : "lg:col-span-4"
           } ${index === items.length - 1 ? "sm:col-span-2" : ""} ${play ? "is-on" : ""}`}
-          style={{ ["--result-delay" as `--result-delay`]: `${index * 70}ms` }}
+          style={{ ["--result-delay"]: `${index * 70}ms` } as CSSProperties}
         >
           <dt className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">{item.value}</dt>
           <dd className="mt-2 text-sm leading-5 text-neutral-600">{item.label}</dd>
