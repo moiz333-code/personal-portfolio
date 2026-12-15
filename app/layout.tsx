@@ -4,6 +4,7 @@ import Navbar from "app/components/Navbar";
 import { siteMetadata } from "app/data/siteMetadata";
 import { Footer } from "./components/Footer";
 import { PageWash } from "./components/PageWash";
+import { ThemeProvider } from "./components/ThemeProvider";
 import { BookingProvider } from "./components/booking/BookingProvider";
 import { cx } from "./lib/utils";
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
@@ -72,16 +73,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-[#f4f4f4] ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+      className={`bg-[#f4f4f4] dark:bg-[#101012] ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
-      <body className={cx("relative isolate flex min-h-screen flex-col overflow-x-hidden font-sans text-neutral-950", inter.className)}>
-        <BookingProvider>
-          <PageWash />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-[1080px] -translate-x-1/2 border-x border-[#dedede]" />
-          <Navbar />
-          <main className="flex-1 pt-24 text-neutral-950">{children}</main>
-          <Footer />
-        </BookingProvider>
+      <body className={cx("relative isolate flex min-h-screen flex-col overflow-x-hidden bg-[#f4f4f4] font-sans text-neutral-950 dark:bg-[#101012] dark:text-neutral-100", inter.className)}>
+        <ThemeProvider>
+          <BookingProvider>
+            <PageWash />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 z-20 w-full max-w-[1080px] -translate-x-1/2 border-x border-[#dedede] dark:border-[#2a2a2e]" />
+            <Navbar />
+            <main className="flex-1 pt-24 text-neutral-950 dark:text-neutral-100">{children}</main>
+            <Footer />
+          </BookingProvider>
+        </ThemeProvider>
       </body>
 
       <Script id="vemetric-loader" strategy="afterInteractive">

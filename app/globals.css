@@ -20,6 +20,11 @@
   color: rgb(66 66 66);
 }
 
+html.dark .serif-label,
+html.dark .mono-label {
+  color: rgb(161 161 170);
+}
+
 body.modal-open {
   overflow: hidden;
 }
@@ -60,6 +65,68 @@ body.modal-open {
 
 html {
   min-width: 360px;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: #101012;
+}
+
+html.dark ::selection {
+  background-color: #3f3f46;
+}
+
+/* Site-wide light→dark flips for the most common hard-coded utilities */
+html.dark .text-neutral-950 {
+  color: #fafafa;
+}
+html.dark .text-neutral-900 {
+  color: #f4f4f5;
+}
+html.dark .text-neutral-800 {
+  color: #e4e4e7;
+}
+html.dark .text-neutral-700 {
+  color: #d4d4d8;
+}
+html.dark .text-neutral-600 {
+  color: #a1a1aa;
+}
+html.dark .text-neutral-500 {
+  color: #a1a1aa;
+}
+html.dark .text-neutral-400 {
+  color: #71717a;
+}
+html.dark .border-\[\#dedede\] {
+  border-color: #2a2a2e;
+}
+html.dark .border-neutral-300 {
+  border-color: #3f3f46;
+}
+html.dark .border-black\/10 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+html.dark .bg-white {
+  background-color: #18181b;
+}
+html.dark .bg-white\/90 {
+  background-color: rgba(24, 24, 27, 0.9);
+}
+html.dark .bg-white\/70 {
+  background-color: rgba(24, 24, 27, 0.7);
+}
+html.dark .bg-\[\#f4f4f4\] {
+  background-color: #101012;
+}
+html.dark .hover\:bg-black\/\[0\.03\]:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+html.dark .ring-black\/5 {
+  --tw-ring-color: rgba(255, 255, 255, 0.1);
+}
+html.dark .divide-neutral-300 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #3f3f46;
 }
 
 @keyframes marquee {

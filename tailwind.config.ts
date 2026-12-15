@@ -3,6 +3,7 @@ import colors from "tailwindcss/colors";
 
 export default {
   content: ["./app/**/*.{ts,tsx}", "./content/**/*.mdx", "./public/**/*.svg"],
+  darkMode: "class",
   theme: {
     extend: {
       boxShadow: {
