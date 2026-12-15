@@ -142,6 +142,17 @@ html.dark .service-icon-chip svg {
   stroke-width: 2.05;
 }
 
+html.dark .service-row-chevron {
+  color: #ececef;
+  --tw-ring-color: rgba(255, 255, 255, 0.42);
+}
+
+html.dark .group:hover .service-row-chevron {
+  background-color: #f4f4f5;
+  color: #121212;
+  --tw-ring-color: #f4f4f5;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);

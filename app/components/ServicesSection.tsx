@@ -69,7 +69,7 @@ export function ServicesSection() {
               </span>
               <span
                 aria-hidden="true"
-                className="mt-1 hidden h-10 w-10 shrink-0 items-center justify-center self-center rounded-full text-neutral-400 ring-1 ring-black/10 transition-all group-hover:bg-black group-hover:text-white group-hover:ring-black md:flex"
+                className="service-row-chevron mt-1 hidden h-10 w-10 shrink-0 items-center justify-center self-center rounded-full text-neutral-400 ring-1 ring-black/10 transition-all group-hover:bg-black group-hover:text-white group-hover:ring-black md:flex"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="m9 18 6-6-6-6" />
