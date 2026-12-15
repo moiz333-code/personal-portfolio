@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { services } from "app/data/services";
 import { SectionWash } from "./SectionWash";
 import { ServiceGlyph } from "./ServiceGlyph";
@@ -7,8 +8,14 @@ function ServiceIcon({ icon, color }: { icon: (typeof services)[number]["icon"];
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-      style={{ backgroundColor: `${color}1A`, color }}
+      className="service-icon-chip flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+      style={
+        {
+          "--service-icon-color": color,
+          backgroundColor: `${color}1A`,
+          color,
+        } as CSSProperties
+      }
     >
       <ServiceGlyph icon={icon} size={19} />
     </span>
