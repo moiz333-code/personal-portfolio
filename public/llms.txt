@@ -1,15 +1,16 @@
 # M Moiz Hassan
 
-> COO at Xaibridge. Custom AI systems, fintech platforms, automation, and operations.
-
-- Site: https://mmoizhassan.com
-- Contact: contact@mmoizhassan.com
-- LinkedIn: https://www.linkedin.com/in/mmoizhassan
-- X: https://x.com/mmoizhassan
+> COO at Xaibridge. Custom AI systems, fintech platforms, automation, and operations for growing businesses.
 
 ## Pages
 
-- Home: https://mmoizhassan.com/
-- Blog: https://mmoizhassan.com/blog
-- Services: https://mmoizhassan.com/#services
-- Contact: https://mmoizhassan.com/#contact
+- [Home](https://mmoizhassan.com/): portfolio overview, services, experience, and achievements
+- [Blog](https://mmoizhassan.com/blog): articles on AI systems, cost reduction, and shipping
+- [Services](https://mmoizhassan.com/#services): work we take from first call to deploy
+- [Contact](https://mmoizhassan.com/#contact): email and booking
+
+## Contact
+
+- [Email](mailto:contact@mmoizhassan.com): contact@mmoizhassan.com
+- [LinkedIn](https://www.linkedin.com/in/mmoizhassan): /in/mmoizhassan
+- [X](https://x.com/mmoizhassan): @mmoizhassan
