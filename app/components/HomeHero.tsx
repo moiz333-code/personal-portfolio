@@ -15,7 +15,7 @@ function AiAgentsSticker() {
   return (
     <div className="relative">
       <span
-        className="block whitespace-nowrap rounded-full border-[1.6px] border-[#1A1A1A] bg-[#DCEBFF] px-4 py-1.5 text-[13px] font-medium text-neutral-900 sm:px-5 sm:py-2 sm:text-[15px]"
+        className="block whitespace-nowrap rounded-full border-[1.6px] border-[#1A1A1A] bg-[#DCEBFF] px-4 py-1.5 text-[13px] font-medium text-[#1A1A1A] sm:px-5 sm:py-2 sm:text-[15px]"
       >
         AI Agents
       </span>
@@ -68,7 +68,7 @@ function CodeSticker() {
 function FullStackSticker() {
   return (
     <div className="relative">
-      <span className="block whitespace-nowrap rounded-full border-[1.6px] border-[#1A1A1A] bg-[#FFE1EC] px-4 py-1.5 text-[13px] font-medium text-neutral-900 sm:px-5 sm:py-2 sm:text-[15px]">
+      <span className="block whitespace-nowrap rounded-full border-[1.6px] border-[#1A1A1A] bg-[#FFE1EC] px-4 py-1.5 text-[13px] font-medium text-[#1A1A1A] sm:px-5 sm:py-2 sm:text-[15px]">
         Full-stack
       </span>
       <svg viewBox="0 0 30 40" fill="none" className="absolute -left-3 -top-7 w-6 sm:-left-4 sm:-top-8 sm:w-7" aria-hidden="true">
