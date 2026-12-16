@@ -1,5 +1,4 @@
-// import { Changelog, changelogItems } from "#site/content";
-import { Blog, Changelog, changelogItems, posts } from "#site/content";
+import { Blog, posts } from "#site/content";
 import { unstable_noStore as noStore } from "next/cache";
 import { notFound } from "next/navigation";
 import { ClassValue, clsx } from "clsx";
@@ -56,21 +55,6 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function fetchAndSortChangelogEntrees(): Changelog[] {
-  try {
-    const allChangelogItems = changelogItems;
-    return allChangelogItems
-      .filter((item) => !item.draft)
-      .sort(
-        (a, b) =>
-          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-      );
-  } catch (error) {
-    notFound();
-  }
-}
-
-
 export function fetchAndSortBlogPosts(): Blog[] {
   try {
     const allPosts = posts; // Assuming 'posts' is a promise or async call
@@ -119,21 +103,6 @@ export function getRelatedBlogPosts(
   );
 
   return [...sortedByRelevance, ...remainingPosts].slice(0, maxResults);
-}
-
-
-export async function fetchAndSortChangelogPosts(): Promise<Changelog[]> {
-  try {
-    const allChangelogItems = await changelogItems;
-    return allChangelogItems
-      .filter((item) => !item.draft)
-      .sort(
-        (a, b) =>
-          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-      );
-  } catch (error) {
-    notFound();
-  }
 }
 
 

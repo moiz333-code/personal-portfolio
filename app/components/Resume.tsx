@@ -1,74 +1,14 @@
+import { experiences } from "../data/experience";
 import { ResumeData } from "../lib/resume/types";
 import { Timeline } from "./Timeline";
 
+// Same source as the home page, so the two histories can never disagree.
 export const resumeData: ResumeData = {
-  experiences: [
-    {
-      company: "Xaibridge",
-      period: "2024 - Present",
-      positions: [
-        {
-          title: "Chief Operating Officer",
-          description: [
-            "Overseeing daily operations, project delivery, and strategic growth initiatives. Managing cross-functional teams of designers, developers, and marketers to ensure smooth execution of client projects.",
-            "Responsible for workflow optimization, performance tracking, and client relationship management to align company goals with innovation and quality standards.",
-          ],
-        },
-      ],
-    },
-    {
-      company: "Upwork",
-      period: "2022 - Present",
-      positions: [
-        {
-          title: "Digital Marketing Specialist",
-          description: [
-            "Plan and run social media and SEO campaigns to boost brand visibility.",
-            "Analyze performance and optimize strategies for higher engagement and conversions.",
-          ],
-        },
-      ],
-    },
-    {
-      company: "Freelancing",
-      period: "2022 - Present",
-      positions: [
-        {
-          title: "UI/UX Designer",
-          description: [
-            "Design interactive UI/UX prototypes and layouts in Figma.",
-            "Collaborate with developers to turn creative ideas into functional digital products.",
-          ],
-        },
-      ],
-    },
-    {
-      company: "Fiverr",
-      period: "2021 - Present",
-      positions: [
-        {
-          title: "WordPress Developer",
-          description: [
-            "Develop and customize websites and eCommerce stores using WordPress and Shopify.",
-            "Ensure responsive design, SEO optimization, and smooth user experience.",
-          ],
-        },
-      ],
-    },
-    {
-      company: "99 Designs",
-      period: "2019 - 2022",
-      positions: [
-        {
-          title: "Graphic Designer",
-          description: [
-            "Created logos, social media posts, and branding materials using Adobe tools.",
-            "Focused on clean, creative, and impactful visual designs for digital and print platforms.",
-          ],
-        },
-      ],
-    },
-  ],
+  experiences: experiences.map((item) => ({
+    company: item.company,
+    period: item.period,
+    positions: [{ title: item.title, description: [item.summary, ...item.bullets] }],
+  })),
   avatarUrl: "/images/profile.webp",
 };
 

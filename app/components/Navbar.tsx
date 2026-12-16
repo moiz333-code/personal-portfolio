@@ -6,14 +6,12 @@ import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useBooking } from "./booking/BookingProvider";
 import { ThemeToggle } from "./ThemeToggle";
-import { SHOW_PROJECTS } from "app/data/featureFlags";
 
 const links = [
   { name: "Home", href: "/#home" },
   { name: "About", href: "/#about" },
   { name: "Work", href: "/#work" },
   { name: "Services", href: "/#services" },
-  ...(SHOW_PROJECTS ? [{ name: "Projects", href: "/projects" }] : []),
   { name: "Contact", href: "/#contact" },
   { name: "Blog", href: "/blog" },
 ];
@@ -61,7 +59,6 @@ export default function Navbar() {
     function selectionFromRoute() {
       if (path.startsWith("/blog")) return "Blog";
       if (path.startsWith("/contact")) return "Contact";
-      if (SHOW_PROJECTS && path.startsWith("/projects")) return "Projects";
       if (path !== "/") return null;
       const hash = window.location.hash.replace("#", "");
       if (hashSections.has(hash as (typeof sectionOrder)[number])) {

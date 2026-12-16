@@ -36,12 +36,8 @@ const colors: Record<keyof typeof paths, string> = {
   Vercel: "#000000",
   Heroku: "#430098",
   "GitHub Actions": "#2088FF",
-  WordPress: "#21759B",
   GitHub: "#181717",
   Stripe: "#635BFF",
-  Shopify: "#7AB55C",
-  WooCommerce: "#96588A",
-  Elementor: "#92003B",
   Meta: "#0467DF",
   "Google Ads": "#4285F4",
   Photoshop: "#31A8FF",
@@ -144,7 +140,6 @@ function Row() {
           <path d="M16 9h4v6h-4M6.5 9.5v5M9.5 9.5v5M12.5 9.5v5" />
         </svg>
       </Tile>
-      <Logo label="WordPress" />
       <Logo label="GitHub" />
     </div>
   );
@@ -154,16 +149,6 @@ function ToolsLogos() {
   return (
     <>
       <Logo label="Stripe" />
-      <Logo label="Shopify" />
-      <Tile label="WooCommerce">
-        <span className="relative flex h-10 w-10 items-center justify-center">
-          <svg viewBox="0 0 24 24" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <path className="fill-[#96588A]" d="M3.4 2.4h17.2A2.2 2.2 0 0 1 22.8 4.6v8.2a2.2 2.2 0 0 1-2.2 2.2H10.2L5.6 20.2v-5.2H3.4A2.2 2.2 0 0 1 1.2 12.8V4.6A2.2 2.2 0 0 1 3.4 2.4Z" />
-          </svg>
-          <span className="relative -mt-1.5 text-[11px] font-extrabold leading-none tracking-tight text-white">WOO</span>
-        </span>
-      </Tile>
-      <Logo label="Elementor" />
       <Logo label="Meta" title="Meta Ads" />
       <Logo label="Google Ads" />
       <Logo label="Photoshop" title="Adobe Photoshop" />
@@ -171,7 +156,6 @@ function ToolsLogos() {
       <Logo label="After Effects" title="Adobe After Effects" />
       <Logo label="Premiere Pro" title="Adobe Premiere Pro" />
       <Logo label="Trustpilot" />
-      <Logo label="WordPress" />
       <Logo label="GitHub" />
       <Logo label="Docker" />
       <Logo label="AWS" />
@@ -252,12 +236,8 @@ const serviceItems: { id: string; label: string }[] = [
   { id: "Heroku", label: "Heroku" },
   { id: "GitHub Actions", label: "GitHub Actions" },
   { id: "GPU inference", label: "GPU inference" },
-  { id: "WordPress", label: "WordPress" },
   { id: "GitHub", label: "GitHub" },
   { id: "Stripe", label: "Stripe" },
-  { id: "Shopify", label: "Shopify" },
-  { id: "WooCommerce", label: "WooCommerce" },
-  { id: "Elementor", label: "Elementor" },
   { id: "Meta", label: "Meta Ads" },
   { id: "Google Ads", label: "Google Ads" },
   { id: "Photoshop", label: "Adobe Photoshop" },
@@ -307,16 +287,6 @@ function StackGlyph({ id }: { id: string }) {
         <rect x="3" y="6" width="13" height="12" rx="1.6" />
         <path d="M16 9h4v6h-4M6.5 9.5v5M9.5 9.5v5M12.5 9.5v5" />
       </svg>
-    );
-  }
-  if (id === "WooCommerce") {
-    return (
-      <span className="relative flex h-6 w-6 items-center justify-center">
-        <svg viewBox="0 0 24 24" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <path fill="currentColor" d="M3.4 2.4h17.2A2.2 2.2 0 0 1 22.8 4.6v8.2a2.2 2.2 0 0 1-2.2 2.2H10.2L5.6 20.2v-5.2H3.4A2.2 2.2 0 0 1 1.2 12.8V4.6A2.2 2.2 0 0 1 3.4 2.4Z" />
-        </svg>
-        <span className="relative -mt-0.5 text-[6px] font-extrabold leading-none text-black">WOO</span>
-      </span>
     );
   }
   return (

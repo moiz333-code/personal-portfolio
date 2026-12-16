@@ -4,6 +4,9 @@ import { unstable_noStore as noStore } from "next/cache";
 import { HorizontalLine } from "@/app/components/HorizontalLine";
 // import { NewsletterSignUp } from "@/app/components/NewsletterSignUp";
 import { posts } from "#site/content";
+import { getService } from "@/app/data/services";
+import { JsonLd, personId } from "@/app/components/JsonLd";
+import { siteMetadata } from "@/app/data/siteMetadata";
 import { getRelatedBlogPosts } from "@/app/lib/utils";
 import { FeaturedBlogCard } from "@/app/components/FeaturedBlogCard";
 import { BgGradient } from "@/app/components/BgGradient";
@@ -11,7 +14,7 @@ import readingDuration from "reading-duration";
 import clsx from "clsx";
 import ArticleReactionWrapper from "@/app/components/ArticleReactionsWrapper";
 import { Suspense } from "react";
-import { Metadata, ResolvingMetadata } from "next";
+import { Metadata } from "next";
 import { AudioPlayer } from "@/app/components/AudioPlayer";
 import { blogGradientFor } from "app/lib/blogGradient";
 import { BlogGradientArt } from "@/app/components/BlogGradientArt";
@@ -78,6 +81,18 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   return (
     <article className="space-y-12">
+      <JsonLd
+        graph={[
+          {
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.summary,
+            datePublished: post.publishedAt,
+            url: `${siteMetadata.siteUrl}/blog/${post.slug}`,
+            author: { "@type": "Person", "@id": personId, name: "M Moiz Hassan", url: siteMetadata.siteUrl },
+          },
+        ]}
+      />
       <div className="relative mx-auto max-w-[1080px] px-8">
         <div
           className="drama-shadow relative flex min-h-[300px] w-full flex-col justify-end overflow-hidden rounded-2xl p-7 md:mb-8 md:min-h-[380px] md:p-12"
@@ -181,10 +196,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   );
 }
 
-export async function generateMetadata(
-  { params }: BlogPageProps,
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const slug = (await params).slug;
 
   const post = posts.find((post) => post.slug === slug);
@@ -195,34 +207,24 @@ export async function generateMetadata(
     };
   }
 
-  const previousImages = (await parent)?.openGraph?.images || [];
-
   return {
     title: post.title,
     description: post.summary,
+    // Service write-ups repeat the service page, so point search engines at that one.
+    ...(getService(post.slug) ? { alternates: { canonical: `/services/${post.slug}` } } : {}),
     openGraph: {
       title: post.title,
       description: post.summary,
       type: "article",
       publishedTime: post.publishedAt,
       authors: ["Moiz Hassan"],
-      images: [
-        {
-          url: `/api/og?title=${encodeURIComponent(post.title)}&summary=${encodeURIComponent(post.summary)}&image=${encodeURIComponent(post.imageName)}`,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-        ...previousImages,
-      ],
+      images: ["/images/profile.webp"],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.summary,
-      images: [
-        `/api/og?title=${encodeURIComponent(post.title)}&summary=${encodeURIComponent(post.summary)}&image=${encodeURIComponent(post.imageName)}`,
-      ],
+      images: ["/images/profile.webp"],
     },
   };
 }

@@ -4,6 +4,7 @@ import Navbar from "app/components/Navbar";
 import { siteMetadata } from "app/data/siteMetadata";
 import { Footer } from "./components/Footer";
 import { PageWash } from "./components/PageWash";
+import { JsonLd, personSchema, websiteSchema } from "./components/JsonLd";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { BookingProvider } from "./components/booking/BookingProvider";
 import { cx } from "./lib/utils";
@@ -31,9 +32,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteMetadata.siteUrl),
+  // "./" resolves to the current path, so every page gets its own canonical.
+  alternates: { canonical: "./" },
   title: {
     default: siteMetadata.title,
-    template: `%s | ${siteMetadata.title}`,
+    template: "%s | M Moiz Hassan",
   },
   description: siteMetadata.description,
   icons: {
@@ -45,6 +49,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.png?v=5", type: "image/png" }],
   },
   openGraph: {
+    type: "website",
+    siteName: "M Moiz Hassan",
+    url: "./",
     title: siteMetadata.title,
     description: siteMetadata.description,
     images: [
@@ -76,6 +83,7 @@ export default function RootLayout({
       className={`bg-[#f4f4f4] dark:bg-[#101012] ${inter.variable} ${playfair.variable} ${jetbrainsMono.variable}`}
     >
       <body className={cx("relative isolate flex min-h-screen flex-col overflow-x-hidden bg-[#f4f4f4] font-sans text-neutral-950 dark:bg-[#101012] dark:text-neutral-100", inter.className)}>
+        <JsonLd graph={[personSchema, websiteSchema]} />
         <ThemeProvider>
           <BookingProvider>
             <PageWash />

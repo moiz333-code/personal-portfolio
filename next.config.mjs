@@ -17,6 +17,11 @@ const config = {
   async headers() {
     return [
       {
+        // Utility pages: fine to visit, not useful in search results.
+        source: "/links",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -56,27 +61,13 @@ const config = {
         destination: "https://mmoizhassan.com/:path*",
         permanent: true,
       },
-      {
-        source: "/archives/v1",
-        destination: "https://wizardly-payne-b3707b.netlify.app/",
-        permanent: true,
-      },
-      {
-        source: "/archives/v2",
-        destination: "https://braydoncoyer-2hvriu779-braydon-coyer.vercel.app/",
-        permanent: true,
-      },
-      {
-        source: "/archives/v3",
-        destination:
-          "https://braydoncoyer-dev-git-v3-braydon-coyer.vercel.app/",
-        permanent: true,
-      },
-      {
-        source: "/archives/v4",
-        destination: "https://braydoncoyer.framer.website/",
-        permanent: true,
-      },
+      // Leftovers from the original template (another developer's talks, bio and placeholder notes).
+      { source: "/speaking", destination: "/about", permanent: true },
+      { source: "/connections", destination: "/about", permanent: true },
+      { source: "/community-wall", destination: "/", permanent: true },
+      // Old posts with a current equivalent. The other old posts return 404 on purpose.
+      { source: "/blog/stripe-seamless-payment-solutions", destination: "/services/payment-gateways", permanent: true },
+      { source: "/blog/shopify-ecommerce-solutions", destination: "/services/ecommerce", permanent: true },
     ];
   },
 };
