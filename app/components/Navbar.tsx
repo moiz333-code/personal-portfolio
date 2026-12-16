@@ -154,7 +154,7 @@ export default function Navbar() {
         />
 
         <Link href="/#home" className="relative z-10 shrink-0 lg:mr-5" aria-label="Moiz Hassan, back to top">
-          <img src="/images/navbar-avatar.png" alt="" className="h-11 w-11 rounded-full object-cover object-[center_18%] ring-1 ring-black/5 dark:ring-white/10" />
+          <img src="/images/navbar-avatar.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-[center_18%] ring-1 ring-black/5 dark:ring-white/10" />
           <span className="absolute right-0 top-0.5 h-3 w-3 rounded-full bg-[#22C55E] ring-2 ring-white dark:ring-[#1c1c20]" />
         </Link>
 

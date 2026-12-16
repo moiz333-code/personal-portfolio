@@ -19,7 +19,7 @@ export const experiences: ExperienceItem[] = [
     title: "Co-Founder & COO",
     company: "Xaibridge",
     companyUrl: "https://xaibridge.com",
-    logo: "/images/companies/xaibridge.png",
+    logo: "/images/companies/xaibridge.webp",
     period: "Aug 2024 - Present",
     location: "Hybrid",
     type: "AI company - SaaS, fintech, healthcare, operations",

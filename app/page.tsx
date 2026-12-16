@@ -11,12 +11,12 @@ import { AchievementsSection } from "./components/AchievementsSection";
 const SHOW_RECENT_PROJECTS = false;
 
 const partnerLogos = [
-  { name: "Funded Trader Markets", src: "/images/clients/mono/funded-trader-markets.png", height: "h-10 md:h-12" },
-  { name: "GLOBAL4EX", src: "/images/clients/mono/global4ex.png", height: "h-8 md:h-10" },
-  { name: "Funded Roll", src: "/images/clients/mono/funded-roll.png", height: "h-10 md:h-12" },
-  { name: "FundedSquad", src: "/images/clients/mono/fundedsquad.png", height: "h-8 md:h-10" },
-  { name: "University of Management and Technology", src: "/images/clients/mono/umt.png", height: "h-12 md:h-14" },
-  { name: "Partner", src: "/images/clients/mono/partner-ar.png", height: "h-12 md:h-14" },
+  { name: "Funded Trader Markets", src: "/images/clients/mono/funded-trader-markets.webp", height: "h-10 md:h-12", width: 420, heightPx: 120 },
+  { name: "GLOBAL4EX", src: "/images/clients/mono/global4ex.png", height: "h-8 md:h-10", width: 412, heightPx: 80 },
+  { name: "Funded Roll", src: "/images/clients/mono/funded-roll.png", height: "h-10 md:h-12", width: 440, heightPx: 96 },
+  { name: "FundedSquad", src: "/images/clients/mono/fundedsquad.png", height: "h-8 md:h-10", width: 408, heightPx: 80 },
+  { name: "University of Management and Technology", src: "/images/clients/mono/umt.webp", height: "h-12 md:h-14", width: 160, heightPx: 160 },
+  { name: "Partner", src: "/images/clients/mono/partner-ar.webp", height: "h-12 md:h-14", width: 148, heightPx: 224 },
 ];
 
 const clientResults = [
@@ -54,6 +54,8 @@ export default function Home() {
                   src={logo.src}
                   alt={index < partnerLogos.length ? logo.name : ""}
                   aria-hidden={index >= partnerLogos.length}
+                  width={logo.width}
+                  height={logo.heightPx}
                   className={`${logo.height} w-auto shrink-0 select-none object-contain opacity-45`}
                 />
               ))}
@@ -77,8 +79,12 @@ export default function Home() {
                 <path d="M12 0l1.6 8.4L22 12l-8.4 1.6L12 22l-1.6-8.4L2 12l8.4-1.6L12 0z" />
               </svg>
               <img
-                src="/images/about-stage.jpg"
+                src="/images/about-stage.webp"
                 alt="Moiz Hassan speaking on stage"
+                width={900}
+                height={1125}
+                decoding="async"
+                fetchPriority="low"
                 className="aspect-[4/5] w-full -rotate-2 rounded-[28px] object-cover object-[center_18%] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
               />
               <svg className="absolute -left-2 bottom-14 h-4 w-4 text-neutral-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -178,6 +184,8 @@ export default function Home() {
               <img
                 src="/images/uopeople-mark.png"
                 alt=""
+                width={48}
+                height={48}
                 className="mt-1 h-12 w-12 shrink-0 object-contain"
               />
               <div>
@@ -201,7 +209,7 @@ export default function Home() {
               rel="noreferrer"
               className="flex items-start gap-6 py-8"
             >
-              <img src="/images/mastercard-logo.svg" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <img src="/images/mastercard-logo.svg" alt="" width={48} height={48} className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">Mastercard - Cybersecurity</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">Mastercard</span>
@@ -217,7 +225,7 @@ export default function Home() {
               rel="noreferrer"
               className="flex items-start gap-6 py-8"
             >
-              <img src="/images/ey-logo.svg" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <img src="/images/ey-logo.svg" alt="" width={48} height={48} className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">EY - EY Technology Risk</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">EY</span>
@@ -233,7 +241,7 @@ export default function Home() {
               rel="noreferrer"
               className="flex items-start gap-6 py-8"
             >
-              <img src="/images/kpmg-logo.svg" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <img src="/images/kpmg-logo.svg" alt="" width={48} height={48} className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">KPMG U.S. - Career Catalyst: Advisory</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">KPMG US</span>
@@ -249,7 +257,7 @@ export default function Home() {
               rel="noreferrer"
               className="flex items-start gap-6 py-8"
             >
-              <img src="/images/dff-logo.png" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <img src="/images/dff-logo.png" alt="" width={48} height={48} className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">One Million Prompters - Certificate of Completion</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">DUBAI FUTURE FOUNDATION</span>
@@ -265,7 +273,7 @@ export default function Home() {
               rel="noreferrer"
               className="flex items-start gap-6 py-8"
             >
-              <img src="/images/microsoft-logo.png" alt="" className="mt-1 h-12 w-12 shrink-0 object-contain" />
+              <img src="/images/microsoft-logo.png" alt="" width={48} height={48} className="mt-1 h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block font-serif text-2xl tracking-tight text-neutral-950 md:text-3xl">AI Skills Passport</span>
                 <span className="mt-2 block text-[15px] font-medium text-neutral-800">Microsoft</span>

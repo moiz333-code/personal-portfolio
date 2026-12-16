@@ -8,7 +8,6 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { BookingProvider } from "./components/booking/BookingProvider";
 import { cx } from "./lib/utils";
 import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
-import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -87,19 +86,6 @@ export default function RootLayout({
           </BookingProvider>
         </ThemeProvider>
       </body>
-
-      <Script id="vemetric-loader" strategy="afterInteractive">
-        {`
-          window.vmtrcq = window.vmtrcq || [];
-          window.vmtrc = window.vmtrc || ((...args) => window.vmtrcq.push(args));
-        `}
-      </Script>
-
-      <Script
-        src="https://cdn.vemetric.com/main.js"
-        data-token="HUO9AbX53v2wkzRu"
-        strategy="afterInteractive"
-      />
     </html>
   );
 }

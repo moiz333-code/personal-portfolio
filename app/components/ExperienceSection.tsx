@@ -33,7 +33,7 @@ function CompanyMark({ item }: { item: ExperienceItem }) {
   if (item.logo) {
     return (
       <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl">
-        <img src={item.logo} alt="" className="h-full w-full object-cover" />
+        <img src={item.logo} alt="" width={48} height={48} className="h-full w-full object-cover" />
       </span>
     );
   }

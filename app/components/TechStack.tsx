@@ -59,6 +59,7 @@ function Tile({ label, brand, children }: { label: string; brand?: string; child
   const setTip = useContext(TipContext);
   return (
     <span
+      role="img"
       aria-label={label}
       className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-neutral-200 bg-white text-black"
       style={brand ? ({ "--brand": brand } as React.CSSProperties) : undefined}
