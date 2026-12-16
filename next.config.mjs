@@ -56,13 +56,6 @@ const config = {
       ],
     };
   },
-  async redirects() {
-    return [
-      // Homepage sections. These paths are not pages on the new site.
-      { source: "/about", destination: "https://mmoizhassan.com/#about", permanent: true },
-      { source: "/contact", destination: "https://mmoizhassan.com/#contact", permanent: true },
-    ];
-  },
 };
 
 export default config;

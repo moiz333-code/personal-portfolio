@@ -66,6 +66,14 @@ export function middleware(request: NextRequest) {
     return gone();
   }
 
+  // Homepage sections. Handled here so the old domain cannot redirect into them.
+  if (path === "/about") {
+    return NextResponse.redirect("https://mmoizhassan.com/#about", 308);
+  }
+  if (path === "/contact") {
+    return NextResponse.redirect("https://mmoizhassan.com/#contact", 308);
+  }
+
   return NextResponse.next();
 }
 
