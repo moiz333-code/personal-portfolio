@@ -1,13 +1,19 @@
+import type { Metadata } from "next";
 import { fetchAndSortBlogPosts } from "app/lib/utils";
 import { BlogPostList } from "@/app/components/BlogPostList";
 import { FeaturedBlogCarousel } from "@/app/components/FeaturedBlogCarousel";
+
+export const metadata: Metadata = {
+  title: "Blog: AI Systems, Fintech & Automation",
+  description:
+    "Notes from M Moiz Hassan and the Xaibridge team on AI systems, prop firm platforms, payments, CRMs and automation.",
+};
 
 export default async function BlogPage() {
   const allPublishedBlogPosts = fetchAndSortBlogPosts();
 
   return (
     <div className="mx-auto max-w-[1080px] space-y-14 px-8 pb-20 pt-8 md:space-y-16 md:pt-10">
-      <title>Blog | M Moiz Hassan</title>
 
       <header>
         <p className="serif-label">Writing & notes</p>

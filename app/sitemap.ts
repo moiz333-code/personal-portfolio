@@ -1,48 +1,21 @@
 import type { MetadataRoute } from "next";
 import { siteMetadata } from "@/app/data/siteMetadata";
-import { SHOW_PROJECTS } from "@/app/data/featureFlags";
+import { getService, services } from "@/app/data/services";
+import { fetchAndSortBlogPosts } from "@/app/lib/utils";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+// No fake lastModified: Google ignores it site-wide once it is always "now".
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = siteMetadata.siteUrl;
   return [
-    {
-      url: `${siteMetadata.siteUrl}`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 1,
-    },
-    {
-      url: `${siteMetadata.siteUrl}/book`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteMetadata.siteUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    ...(SHOW_PROJECTS
-      ? [
-          {
-            url: `${siteMetadata.siteUrl}/projects`,
-            lastModified: new Date(),
-            changeFrequency: "monthly" as const,
-            priority: 0.6,
-          },
-        ]
-      : []),
-    {
-      url: `${siteMetadata.siteUrl}/speaking`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${siteMetadata.siteUrl}/toolbox`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+    { url: base },
+    { url: `${base}/about` },
+    { url: `${base}/contact` },
+    { url: `${base}/book` },
+    { url: `${base}/blog` },
+    ...services.map((service) => ({ url: `${base}/services/${service.slug}` })),
+    // Posts that share a slug with a service are canonicalised to the service page.
+    ...fetchAndSortBlogPosts()
+      .filter((post) => !getService(post.slug))
+      .map((post) => ({ url: `${base}/blog/${post.slug}`, lastModified: post.publishedAt })),
   ];
 }

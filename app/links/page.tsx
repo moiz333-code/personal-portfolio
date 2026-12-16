@@ -1,14 +1,20 @@
+import type { Metadata } from "next";
 import { GridWrapper } from "@/app/components/GridWrapper";
 import { ProfilePicture } from "@/app/components/ProfilePicture";
 import { Button } from "@/app/components/Button";
 import { siteMetadata } from "@/app/data/siteMetadata";
 import clsx from "clsx";
 
+export const metadata: Metadata = {
+  title: "Links",
+  description:
+    "Official links and profiles for M Moiz Hassan.",
+};
+
 export default function LinksPage() {
 
   return (
     <div className="relative">
-      <title>Links | M Moiz Hassan</title>
       <div className="space-y-12">
         <ProfilePicture />
         <GridWrapper>
@@ -19,7 +25,7 @@ export default function LinksPage() {
         <GridWrapper>
           <div className="mx-auto max-w-xl text-center md:mt-8">
             <p className="leading-8 text-text-secondary">
-                I&apos;m a WordPress developer, Shopify expert, and COO of Xaibridge. Welcome to my corner of the internet!
+                I&apos;m Co-Founder & COO at Xaibridge. We build custom CRMs, AI agents, prop firm platforms and payment systems.
             </p>
           </div>
         </GridWrapper>

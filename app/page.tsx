@@ -1,5 +1,3 @@
-import Link from "next/link";
-import ProjectShowcase from "./components/ProjectShowcase";
 import { SectionWash } from "./components/SectionWash";
 import { HomeHero } from "./components/HomeHero";
 import { ExperienceSection } from "./components/ExperienceSection";
@@ -7,8 +5,6 @@ import { ServicesSection } from "./components/ServicesSection";
 import { ResultsCards } from "./components/ResultsCards";
 import TechStack from "./components/TechStack";
 import { AchievementsSection } from "./components/AchievementsSection";
-
-const SHOW_RECENT_PROJECTS = false;
 
 const partnerLogos = [
   { name: "Funded Trader Markets", src: "/images/clients/mono/funded-trader-markets.webp", height: "h-10 md:h-12", width: 420, heightPx: 120 },
@@ -95,7 +91,7 @@ export default function Home() {
               <h3 className="font-serif text-4xl tracking-tight text-neutral-950 md:text-5xl">Hey, I&apos;m Moiz.</h3>
               <div className="mt-6 space-y-5 text-[15px] leading-7 text-neutral-800 md:text-base md:leading-8">
                 <p>
-                  I&apos;m <strong>COO at Xaibridge</strong>. I handle operations day to day: delivery timelines,
+                  I&apos;m <strong>Muhammad Moiz Hassan</strong>, Co-Founder &amp; <strong>COO at Xaibridge</strong>. I handle operations day to day: delivery timelines,
                   team capacity, client KPIs, and the systems that keep every project on track.
                 </p>
                 <p>
@@ -157,22 +153,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Kept in codebase. Set SHOW_RECENT_PROJECTS to true to restore on the home page. */}
-      {SHOW_RECENT_PROJECTS ? (
-        <section id="latest-projects" className="relative border-b border-[#dedede]">
-          <SectionWash />
-          <div className="relative mx-auto max-w-[1080px] px-8 py-20">
-            <h2 className="text-4xl font-medium tracking-tight">Recent client projects</h2>
-            <ProjectShowcase />
-            <div className="mt-12 text-center">
-              <Link href="/projects" className="text-sm font-medium">
-                View all projects ↗
-              </Link>
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section id="education" className="relative overflow-x-clip border-b border-[#dedede]">
         <SectionWash />

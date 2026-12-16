@@ -658,7 +658,7 @@ export const services: ServiceDetail[] = [
       "Analytics events on purchase",
       "Edit guide for the store owner",
     ],
-    stack: ["Next.js", "Shopify", "Stripe", "Postgres", "Analytics"],
+    stack: ["Next.js", "Stripe", "Postgres", "Analytics"],
     next: "Share the catalog shape and processor. We scope stock and shipping after we have seen yours.",
   },
   {

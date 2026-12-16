@@ -4,6 +4,9 @@ import type { Metadata } from "next";
 import { BookButton } from "app/components/booking/BookButton";
 import { SectionWash } from "app/components/SectionWash";
 import { ServiceHeroCard } from "app/components/ServiceHeroCard";
+import { JsonLd, personId } from "app/components/JsonLd";
+import { siteMetadata } from "app/data/siteMetadata";
+import { serviceSeoTitles } from "app/data/serviceSeo";
 import { serviceProofs } from "app/data/serviceProofs";
 import { getAdjacentServices, getService, services } from "app/data/services";
 
@@ -20,8 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = getService(slug);
   if (!service) return {};
   return {
-    title: service.title,
+    title: serviceSeoTitles[service.slug] ?? service.title,
     description: service.summary,
+    openGraph: {
+      title: serviceSeoTitles[service.slug] ?? service.title,
+      description: service.summary,
+      url: `/services/${service.slug}`,
+      siteName: "M Moiz Hassan",
+      images: ["/images/profile.webp"],
+    },
   };
 }
 
@@ -42,8 +52,29 @@ export default async function ServicePage({ params }: Props) {
   const { prev, next, position } = getAdjacentServices(slug);
   const proof = serviceProofs[service.slug];
 
+  const url = `${siteMetadata.siteUrl}/services/${service.slug}`;
+
   return (
     <div className="relative">
+      <JsonLd
+        graph={[
+          {
+            "@type": "Service",
+            "@id": `${url}#service`,
+            name: serviceSeoTitles[service.slug] ?? service.title,
+            description: service.summary,
+            url,
+            provider: { "@type": "Organization", name: "Xaibridge", url: "https://xaibridge.com", founder: { "@id": personId } },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "M Moiz Hassan", item: siteMetadata.siteUrl },
+              { "@type": "ListItem", position: 2, name: service.title, item: url },
+            ],
+          },
+        ]}
+      />
       <SectionWash tone="hero" />
       <div className="relative mx-auto max-w-[1080px] px-5 pb-20 pt-8 sm:px-8 md:pb-28 md:pt-10">
         <Link
@@ -65,7 +96,7 @@ export default async function ServicePage({ params }: Props) {
             {service.title}.
           </h1>
           <p className="mt-4 font-mono text-[11px] tracking-[0.18em] text-neutral-500 uppercase">
-            Built by us, start to deploy
+            {serviceSeoTitles[service.slug] ?? "Built by us, start to deploy"}
           </p>
         </div>
 
@@ -96,12 +127,12 @@ export default async function ServicePage({ params }: Props) {
             ) : null}
 
             <div className="flex flex-col gap-1.5">
-              <p className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">Why this gets built</p>
+              <h2 className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">Why this gets built</h2>
               <p className="text-[14px] leading-[1.75] text-neutral-700">{service.why}</p>
             </div>
 
             <div className="flex flex-col gap-3">
-              <p className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">What we build</p>
+              <h2 className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">What we build</h2>
               <ul className="flex flex-col gap-3">
                 {service.build.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -117,7 +148,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <p className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">How long it takes</p>
+              <h2 className="mono-label !text-[9px] tracking-[0.22em] text-neutral-400">How long it takes</h2>
               <p className="text-[14px] leading-[1.75] text-neutral-700">{service.timeline}</p>
               <p className="text-[13.5px] leading-[1.75] text-neutral-500">{service.next}</p>
             </div>
@@ -125,7 +156,7 @@ export default async function ServicePage({ params }: Props) {
 
           <aside className="flex flex-col gap-7 md:sticky md:top-28 md:pt-1">
             <div>
-              <p className="mono-label mb-3 !text-[9px] tracking-[0.22em] text-neutral-400">What ships</p>
+              <h2 className="mono-label mb-3 !text-[9px] tracking-[0.22em] text-neutral-400">What ships</h2>
               <ul className="flex flex-col">
                 {service.ships.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 border-b border-neutral-300 py-2.5">
@@ -141,7 +172,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <div>
-              <p className="mono-label mb-3 !text-[9px] tracking-[0.22em] text-neutral-400">Tech stack</p>
+              <h2 className="mono-label mb-3 !text-[9px] tracking-[0.22em] text-neutral-400">Tech stack</h2>
               <div className="flex flex-wrap gap-2">
                 {service.stack.map((item) => (
                   <span
@@ -156,7 +187,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
 
             <div className="flex flex-col gap-2.5">
-              <p className="mono-label mb-1 !text-[9px] tracking-[0.22em] text-neutral-400">Next step</p>
+              <h2 className="mono-label mb-1 !text-[9px] tracking-[0.22em] text-neutral-400">Next step</h2>
               <BookButton className="inline-flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-5 py-2.5 text-[13px] font-medium text-[#edeee1] shadow-[0_8px_20px_-10px_rgba(10,10,10,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-[#242424]">
                 <CameraIcon />
                 Let&apos;s talk, 30 minutes

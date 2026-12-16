@@ -62,9 +62,9 @@ export const experiences: ExperienceItem[] = [
     summary: "Built and shipped web projects as a junior developer in Hafizabad, Punjab.",
     bullets: [
       "Developed websites and web apps with a focus on clean frontends and reliable delivery.",
-      "Worked across WordPress and full-stack tasks for client projects.",
+      "Worked across front-end and full-stack tasks for client projects.",
       "Learned production shipping habits that still shape how we run operations today.",
     ],
-    tags: ["web development", "WordPress", "full-stack"],
+    tags: ["web development", "full-stack"],
   },
 ];

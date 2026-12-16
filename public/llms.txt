@@ -1,13 +1,25 @@
 # M Moiz Hassan
 
-> COO at Xaibridge. Custom AI systems, fintech platforms, automation, and operations for growing businesses.
+> Muhammad Moiz Hassan (also written M Moiz Hassan or Moiz Hassan) is Co-Founder & COO at Xaibridge, based in Lahore, Pakistan. Xaibridge builds custom CRMs, AI agents, prop firm platforms, forex broker platforms and payment systems.
+
+Official site: https://mmoizhassan.com (previously muhammadmoizhassan.com)
 
 ## Pages
 
-- [Home](https://mmoizhassan.com/): portfolio overview, services, experience, and achievements
-- [Blog](https://mmoizhassan.com/blog): articles on AI systems, cost reduction, and shipping
-- [Services](https://mmoizhassan.com/#services): work we take from first call to deploy
-- [Contact](https://mmoizhassan.com/#contact): email and booking
+- [Home](https://mmoizhassan.com/): overview, services, experience and achievements
+- [About](https://mmoizhassan.com/about): background and work history
+- [Contact](https://mmoizhassan.com/contact): email and booking
+- [Blog](https://mmoizhassan.com/blog): notes on AI systems, fintech and automation
+
+## Main services
+
+- [AI cost reduction](https://mmoizhassan.com/services/ai-cost-reduction)
+- [AI chatbots and agents](https://mmoizhassan.com/services/ai-bots-and-agents)
+- [Custom MCP servers for ChatGPT and Claude](https://mmoizhassan.com/services/business-in-your-chat)
+- [Prop firm platform development](https://mmoizhassan.com/services/prop-firm-platform)
+- [Forex broker platform development](https://mmoizhassan.com/services/forex-broker-platform)
+- [Custom CRM development](https://mmoizhassan.com/services/crm-admin-desks)
+- [Payment gateway integration](https://mmoizhassan.com/services/payment-gateways)
 
 ## Contact
 
