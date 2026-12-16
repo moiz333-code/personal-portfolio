@@ -15,13 +15,7 @@ export const personSchema = {
   worksFor: { "@type": "Organization", name: "Xaibridge", url: "https://xaibridge.com" },
   homeLocation: { "@type": "Place", name: "Lahore, Pakistan" },
   email: siteMetadata.email,
-  sameAs: [
-    siteMetadata.linkedin,
-    siteMetadata.x,
-    siteMetadata.github,
-    siteMetadata.instagram,
-    siteMetadata.facebook,
-  ],
+  sameAs: [siteMetadata.linkedin, siteMetadata.x],
 };
 
 export const websiteSchema = {
