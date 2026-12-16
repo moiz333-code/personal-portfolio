@@ -7,8 +7,8 @@ Official site: https://mmoizhassan.com (previously muhammadmoizhassan.com)
 ## Pages
 
 - [Home](https://mmoizhassan.com/): overview, services, experience and achievements
-- [About](https://mmoizhassan.com/about): background and work history
-- [Contact](https://mmoizhassan.com/contact): email and booking
+- [About](https://mmoizhassan.com/#about): background and work history
+- [Contact](https://mmoizhassan.com/#contact): email and booking
 - [Blog](https://mmoizhassan.com/blog): notes on AI systems, fintech and automation
 
 ## Main services

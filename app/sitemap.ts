@@ -8,8 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteMetadata.siteUrl;
   return [
     { url: base },
-    { url: `${base}/about` },
-    { url: `${base}/contact` },
     { url: `${base}/book` },
     { url: `${base}/blog` },
     ...services.map((service) => ({ url: `${base}/services/${service.slug}` })),

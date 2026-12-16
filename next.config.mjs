@@ -58,6 +58,9 @@ const config = {
   },
   async redirects() {
     return [
+      // Homepage sections. These paths are not pages on the new site.
+      { source: "/about", destination: "https://mmoizhassan.com/#about", permanent: true },
+      { source: "/contact", destination: "https://mmoizhassan.com/#contact", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "muhammadmoizhassan.com" }],
@@ -71,8 +74,8 @@ const config = {
         permanent: true,
       },
       // Leftovers from the original template (another developer's talks, bio and placeholder notes).
-      { source: "/speaking", destination: "/about", permanent: true },
-      { source: "/connections", destination: "/about", permanent: true },
+      { source: "/speaking", destination: "https://mmoizhassan.com/#about", permanent: true },
+      { source: "/connections", destination: "https://mmoizhassan.com/#about", permanent: true },
       { source: "/community-wall", destination: "/", permanent: true },
       // Old posts with a current equivalent. The other old posts return 404 on purpose.
       { source: "/blog/stripe-seamless-payment-solutions", destination: "/services/payment-gateways", permanent: true },
