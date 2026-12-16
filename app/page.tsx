@@ -19,7 +19,7 @@ const clientResults = [
   { value: "300+", label: "Custom CRM systems built" },
   { value: "700+", label: "Business process automations" },
   { value: "40+", label: "SaaS products launched" },
-  { value: "40%", label: "Average business cost after our systems" },
+  { value: "40%", label: "Of the old cost, what is left on average" },
   { value: "20+", label: "Fintech projects delivered" },
   { value: "30+", label: "Payment gateway integrations" },
   { value: "10+", label: "Email automations that lift sales by up to 60%" },

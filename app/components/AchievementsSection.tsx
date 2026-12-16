@@ -47,7 +47,7 @@ const primary = [
 
 const secondary = [
   {
-    title: "Review team went from about 1,000 people to 5",
+    title: "Review team went from about 1,023 people to 5",
     detail: "Same trade-evaluation work",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>

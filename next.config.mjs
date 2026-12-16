@@ -22,6 +22,15 @@ const config = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
       },
       {
+        // Separate app. Keep it reachable, keep it out of search results.
+        source: "/xailead",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
+        source: "/xailead/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
