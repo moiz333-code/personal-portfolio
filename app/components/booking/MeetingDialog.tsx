@@ -202,7 +202,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
           <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-8 h-28 w-28 rounded-full bg-amber-200/50 blur-3xl" />
 
           <div className="relative flex items-start gap-2 border-b border-black/8 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
-            <img src="/images/dp.jpg" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top ring-2 ring-white sm:h-11 sm:w-11" />
+            <img src="/images/navbar-avatar.webp" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-[center_18%] ring-2 ring-white sm:h-11 sm:w-11" />
             <div className="min-w-0 flex-1 pt-0.5">
               <DialogTitle className="text-[17px] font-semibold tracking-tight">{title}</DialogTitle>
               <p className="truncate text-sm text-[#6f675d]">{subtitle}</p>
