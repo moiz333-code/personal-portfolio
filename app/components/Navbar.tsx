@@ -68,6 +68,7 @@ export default function Navbar() {
     }
 
     function syncHash(sectionId: string) {
+      if (window.location.hash === "#book") return;
       const next = `#${sectionId}`;
       if (window.location.hash === next) return;
       window.history.replaceState(null, "", next);
@@ -103,6 +104,9 @@ export default function Navbar() {
     function settle() {
       if (path !== "/") {
         sync(selectionFromRoute());
+        return;
+      }
+      if (window.location.hash === "#book") {
         return;
       }
       const hash = window.location.hash.replace("#", "");

@@ -193,26 +193,26 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
         transition
         className="fixed inset-0 bg-[#14120e]/55 backdrop-blur-md transition duration-200 data-[closed]:opacity-0"
       />
-      <div className="fixed inset-0 flex items-center justify-center overflow-y-auto p-3 sm:p-6">
+      <div className="fixed inset-0 flex items-stretch justify-center overflow-y-auto p-0 sm:items-center sm:p-6">
         <DialogPanel
           transition
-          className="relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[420px] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-[#f7f4ee] text-[#1c1915] shadow-[0_30px_80px_-30px_rgba(20,18,14,0.65)] transition duration-200 data-[closed]:scale-[0.98] data-[closed]:opacity-0"
+          className="relative flex h-[100dvh] max-h-[100dvh] w-full max-w-none flex-col overflow-hidden rounded-none border-0 bg-[#f7f4ee] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-[#1c1915] shadow-[0_30px_80px_-30px_rgba(20,18,14,0.65)] transition duration-200 data-[closed]:scale-[0.98] data-[closed]:opacity-0 sm:my-auto sm:h-auto sm:max-h-[calc(100dvh-1.5rem)] sm:max-w-[420px] sm:rounded-[28px] sm:border sm:border-white/70 sm:pt-0 sm:pb-0"
         >
           <div aria-hidden="true" className="pointer-events-none absolute -left-8 -top-16 h-40 w-40 rounded-full bg-emerald-300/40 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-8 h-28 w-28 rounded-full bg-amber-200/50 blur-3xl" />
 
-          <div className="relative flex items-start gap-3 border-b border-black/8 px-4 py-4 sm:px-5">
-            <img src="/images/dp.jpg" alt="" className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-2 ring-white" />
+          <div className="relative flex items-start gap-2 border-b border-black/8 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4">
+            <img src="/images/dp.jpg" alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top ring-2 ring-white sm:h-11 sm:w-11" />
             <div className="min-w-0 flex-1 pt-0.5">
               <DialogTitle className="text-[17px] font-semibold tracking-tight">{title}</DialogTitle>
               <p className="truncate text-sm text-[#6f675d]">{subtitle}</p>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-1">
               <div className="flex rounded-full bg-[#ece7de] p-0.5 text-xs font-medium">
                 <button
                   type="button"
                   onClick={() => setHour12(true)}
-                  className={`rounded-full px-2.5 py-1 ${hour12 ? "bg-white text-[#1c1915] shadow-sm" : "text-[#6f675d]"}`}
+                  className={`min-h-8 rounded-full px-2 py-1 sm:px-2.5 ${hour12 ? "bg-white text-[#1c1915] shadow-sm" : "text-[#6f675d]"}`}
                   aria-pressed={hour12}
                 >
                   12h
@@ -220,7 +220,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                 <button
                   type="button"
                   onClick={() => setHour12(false)}
-                  className={`rounded-full px-2.5 py-1 ${!hour12 ? "bg-white text-[#1c1915] shadow-sm" : "text-[#6f675d]"}`}
+                  className={`min-h-8 rounded-full px-2 py-1 sm:px-2.5 ${!hour12 ? "bg-white text-[#1c1915] shadow-sm" : "text-[#6f675d]"}`}
                   aria-pressed={!hour12}
                 >
                   24h
@@ -234,7 +234,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                   event.stopPropagation();
                   onClose();
                 }}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1c1915] shadow-sm ring-1 ring-black/5"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#1c1915] shadow-sm ring-1 ring-black/5 sm:h-8 sm:w-8"
                 aria-label="Close"
               >
                 <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -244,7 +244,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
             </div>
           </div>
 
-          <div className="relative min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">
+          <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-4 sm:px-5">
             {notice ? <p className="mb-3 rounded-2xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900">{notice}</p> : null}
             {loadError ? (
               <div className="rounded-2xl bg-red-50 px-3 py-3 text-sm text-red-800">
@@ -258,6 +258,15 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
 
             {schedule && step === "date" ? (
               <>
+                {!schedule.connected ? (
+                  <p className="mb-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-950">
+                    Online booking is paused until Google Calendar is reconnected. Email{" "}
+                    <a href="mailto:contact@mmoizhassan.com" className="font-medium underline">
+                      contact@mmoizhassan.com
+                    </a>{" "}
+                    and Moiz will confirm a time.
+                  </p>
+                ) : null}
                 {schedule.setupAllowed && !schedule.connected ? (
                   <p className="mb-3 rounded-2xl bg-amber-50 px-3 py-2 text-sm text-amber-950">
                     <a href="/api/book/google/start" className="font-medium underline">
@@ -294,7 +303,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                     <span key={`${label}-${index}`}>{label}</span>
                   ))}
                 </div>
-                <div className="mt-2 grid grid-cols-7 gap-y-1">
+                <div className="mt-2 grid grid-cols-7 gap-y-1 overflow-x-hidden">
                   {cells.map((day, index) => {
                     if (!day) return <span key={`empty-${index}`} />;
                     const key = dateKey(cursor.year, cursor.month, day);
@@ -311,7 +320,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                           setSelectedSlot(null);
                           setStep("time");
                         }}
-                        className={`mx-auto flex h-11 w-11 flex-col items-center justify-center rounded-2xl text-sm ${
+                        className={`mx-auto flex aspect-square w-full max-w-11 flex-col items-center justify-center rounded-2xl text-sm ${
                           selected
                             ? "bg-[#161410] font-semibold text-[#f4f1ea]"
                             : available
@@ -344,7 +353,7 @@ export function MeetingDialog({ open, onClose }: { open: boolean; onClose: () =>
                 <button type="button" onClick={() => setStep("date")} className="mb-3 text-sm font-medium text-[#1c1915]">
                   ← Calendar
                 </button>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-2">
                   {selectedDay.slots.map((slot) => {
                     const active = selectedSlot?.start === slot.start;
                     return (

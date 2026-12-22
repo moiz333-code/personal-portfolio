@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createGoogleMeeting, googleConfigured, readGoogleAuth } from "@/app/lib/booking/google";
+import { createGoogleMeeting, googleConfigured, googleConnectionLive } from "@/app/lib/booking/google";
 import { findOpenSlot } from "@/app/lib/booking/slots";
 import { activeBookings, readBookings, withBookingLock, writeBookings } from "@/app/lib/booking/store";
 
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Choose a time." }, { status: 400 });
   }
 
-  if (!googleConfigured() || !(await readGoogleAuth())) {
+  if (!googleConfigured() || !(await googleConnectionLive())) {
     return NextResponse.json(
       {
         error: "This calendar is not connected to Google yet. Email contact@mmoizhassan.com and Moiz will confirm a time.",
@@ -49,7 +49,8 @@ export async function POST(request: Request) {
     );
   }
 
-  return withBookingLock(async () => {
+  try {
+    return await withBookingLock(async () => {
     const slot = await findOpenSlot(start);
     if (!slot) {
       return NextResponse.json(
@@ -103,5 +104,9 @@ export async function POST(request: Request) {
       const message = error instanceof Error ? error.message : "Google could not create the meeting.";
       return NextResponse.json({ error: message }, { status: 502 });
     }
-  });
+    });
+  } catch (error) {
+    console.error("POST /api/book failed", error);
+    return NextResponse.json({ error: "Could not book that time. Email contact@mmoizhassan.com." }, { status: 500 });
+  }
 }

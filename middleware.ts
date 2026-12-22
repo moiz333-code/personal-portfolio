@@ -73,6 +73,12 @@ export function middleware(request: NextRequest) {
   if (path === "/contact") {
     return NextResponse.redirect("https://mmoizhassan.com/#contact", 308);
   }
+  if (path === "/book") {
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/";
+    destination.hash = "book";
+    return NextResponse.redirect(destination, 308);
+  }
 
   return NextResponse.next();
 }

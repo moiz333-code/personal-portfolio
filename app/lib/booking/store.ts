@@ -1,4 +1,5 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 
 export type StoredBooking = {
@@ -13,7 +14,9 @@ export type StoredBooking = {
   eventId?: string;
 };
 
-const dataDir = path.join(process.cwd(), ".data");
+const dataDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "mmoizhassan-booking")
+  : path.join(process.cwd(), ".data");
 const bookingsPath = path.join(dataDir, "bookings.json");
 
 let queue: Promise<unknown> = Promise.resolve();
@@ -38,8 +41,12 @@ export async function readBookings(): Promise<StoredBooking[]> {
 }
 
 export async function writeBookings(bookings: StoredBooking[]) {
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(bookingsPath, JSON.stringify(bookings, null, 2));
+  try {
+    await fs.mkdir(dataDir, { recursive: true });
+    await fs.writeFile(bookingsPath, JSON.stringify(bookings, null, 2));
+  } catch (error) {
+    console.error("Could not persist bookings", error);
+  }
 }
 
 export function activeBookings(bookings: StoredBooking[], now = Date.now()) {

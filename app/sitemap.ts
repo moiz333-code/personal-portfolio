@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteMetadata.siteUrl;
   return [
     { url: base },
-    { url: `${base}/book` },
     { url: `${base}/blog` },
     ...services.map((service) => ({ url: `${base}/services/${service.slug}` })),
     // Posts that share a slug with a service are canonicalised to the service page.
